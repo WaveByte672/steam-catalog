@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Catalog — Недоступные в РФ демки и F2P-игры</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b2838 0%, #0e141b 100%);
+      color: #c7d5e0;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .top-auth-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 18px;
+      background: #171a21;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #2a475e;
+    }
+
+    .btn-google-login {
+      background: #ffffff;
+      color: #1f1f1f;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .btn-google-login:hover {
+      background: #e8eef5;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #57cbde;
+      background: #2a475e;
+      object-fit: cover;
+    }
+
+    .user-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      color: #57cbde;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .user-email {
+      color: #8f98a0;
+      font-size: 11px;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid #3c5d78;
+      color: #c7d5e0;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .btn-logout:hover {
+      background: #c94a4a;
+      border-color: #c94a4a;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ru-flag {
+      width: 34px;
+      height: 22px;
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 25px;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #8f98a0;
+      margin-bottom: 16px;
+    }
+
+    .warning-box {
+      background: rgba(217, 130, 43, 0.14);
+      border: 1px solid rgba(255, 184, 77, 0.45);
+      border-left: 4px solid #ffb84d;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e5d4b7;
+    }
+
+    .warning-box strong {
+      color: #ffca75;
+    }
+
+    .custom-appid-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #171a21;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #2a475e;
+      flex-wrap: wrap;
+    }
+
+    .custom-appid-input {
+      flex: 1;
+      min-width: 180px;
+      background: #0e141b;
+      border: 1px solid #3c5d78;
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .custom-appid-input:focus {
+      border-color: #66c0f4;
+    }
+
+    .search-bar {
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #171a21;
+      border: 1px solid #2a475e;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: #66c0f4;
+    }
+
+    .search-input::placeholder {
+      color: #67707b;
+    }
+
+    .controls-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #171a21;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid #2a475e;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mode-btn, .filter-btn {
+      background: transparent;
+      border: none;
+      color: #8f98a0;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active, .filter-btn.active {
+      background: #2a475e;
+      color: #66c0f4;
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: #171a21;
+      border-radius: 6px;
+      border: 1px solid #2a475e;
+      color: #8f98a0;
+      font-size: 14px;
+    }
+
+    .game-card-wrapper {
+      background: linear-gradient(135deg, #2a475e 0%, #1b2838 100%);
+      border: 1px solid #3c5d78;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .steam-widget {
+      padding: 14px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .steam-widget img {
+      width: 220px;
+      height: 103px;
+      object-fit: cover;
+      border-radius: 3px;
+      flex-shrink: 0;
+      background: #0e141b;
+    }
+
+    .widget-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .widget-title {
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      background: rgba(102, 192, 244, 0.15);
+      color: #66c0f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .badge-type {
+      font-size: 11px;
+      background: rgba(117, 176, 34, 0.2);
+      color: #a4d007;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .badge-type.demo {
+      background: rgba(255, 184, 77, 0.18);
+      color: #ffbd59;
+    }
+
+    .widget-desc {
+      font-size: 13px;
+      color: #acb2b8;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .widget-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .appid-label {
+      font-size: 12px;
+      color: #67707b;
+      font-family: monospace;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-install {
+      background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+      color: #d2efa9;
+      text-decoration: none;
+      border: none;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-block;
+    }
+
+    .btn-install:hover {
+      background: linear-gradient(90deg, #8ed629 0%, #6aa621 100%);
+      color: #ffffff;
+    }
+
+    .btn-steamdb, .btn-reviews-toggle {
+      background: rgba(103, 193, 245, 0.15);
+      color: #66c0f4;
+      text-decoration: none;
+      border: none;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-steamdb:hover, .btn-reviews-toggle:hover {
+      background: #66c0f4;
+      color: #171a21;
+    }
+
+    .reviews-section {
+      display: none;
+      background: #141d26;
+      border-top: 1px solid #2a475e;
+      padding: 14px;
+    }
+
+    .reviews-section.open {
+      display: block;
+    }
+
+    .review-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: #1b2838;
+      padding: 12px;
+      border-radius: 4px;
+      border: 1px solid #2a475e;
+    }
+
+    .review-form textarea {
+      width: 100%;
+      background: #0e141b;
+      border: 1px solid #3c5d78;
+      color: #ffffff;
+      border-radius: 3px;
+      padding: 8px 10px;
+      font-size: 13px;
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .review-form-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .vote-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .vote-btn {
+      background: #2a475e;
+      border: 1px solid transparent;
+      color: #c7d5e0;
+      padding: 6px 12px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vote-btn.selected-up {
+      background: rgba(102, 192, 244, 0.25);
+      border-color: #66c0f4;
+      color: #66c0f4;
+    }
+
+    .vote-btn.selected-down {
+      background: rgba(201, 74, 74, 0.25);
+      border-color: #e05a5a;
+      color: #ff7b7b;
+    }
+
+    .btn-submit-review {
+      background: #66c0f4;
+      color: #171a21;
+      border: none;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .btn-submit-review:hover {
+      background: #8fd2fa;
+    }
+
+    .review-login-prompt {
+      font-size: 13px;
+      color: #8f98a0;
+      background: #1b2838;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-item {
+      background: #1b2838;
+      padding: 10px 12px;
+      border-radius: 4px;
+      border-left: 3px solid #66c0f4;
+    }
+
+    .review-item.negative {
+      border-left-color: #e05a5a;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: #8f98a0;
+      gap: 8px;
+    }
+
+    .review-author-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .review-mini-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+    }
+
+    .review-author {
+      color: #57cbde;
+      font-weight: 600;
+    }
+
+    .review-badge-up {
+      color: #66c0f4;
+      font-weight: 700;
+    }
+
+    .review-badge-down {
+      color: #ff7b7b;
+      font-weight: 700;
+    }
+
+    .btn-delete-review {
+      background: transparent;
+      border: none;
+      color: #8f98a0;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .btn-delete-review:hover {
+      background: rgba(201, 74, 74, 0.2);
+      color: #ff7b7b;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: #d6dee6;
+      line-height: 1.4;
+    }
+
+    .iframe-box {
+      display: none;
+      background: #171a21;
+      border-radius: 4px;
+      padding: 10px;
+      overflow-x: auto;
+      border: 1px solid #2a475e;
+    }
+
+    .iframe-box iframe {
+      display: block;
+      margin: 0 auto;
+    }
+
+    body.official-mode .game-card-wrapper {
+      display: none;
+    }
+
+    body.official-mode .iframe-box {
+      display: block;
+    }
+
+    @media (max-width: 620px) {
+      .steam-widget {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .steam-widget img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-auth-bar" id="auth-bar"></div>
+
+    <header>
+      <div class="title-row">
+        <svg class="ru-flag" viewBox="0 0 9 6" xmlns="http://w3.org" aria-label="Флаг России">
+          <rect width="9" height="2" y="0" fill="#ffffff"/>
+          <rect width="9" height="2" y="2" fill="#0039a6"/>
+          <rect width="9" height="2" y="4" fill="#d52b1e"/>
+        </svg>
+        <h1>Steam: Демки и F2P-игры, недоступные в РФ</h1>
+      </div>
+      <p class="subtitle">Прямой запуск загрузки через клиент Steam по протоколу steam://install/</p>
+
+      <div class="warning-box">
+        ⚠️ <strong>Важное предупреждение:</strong> при нажатии «Установить в Steam» некоторые бесплатные игры (Free-to-Play) на российском аккаунте могут выдать ошибку <strong>«Произошла ошибка при обновлении (Нет лицензии)»</strong>, потому что на аккаунт не добавлена бесплатная подписка. Демоверсии обычно качаются сразу, а для проблемных F2P-игр откройте страницу по кнопке <strong>SteamDB</strong> и нажмите <em>Install</em> в правом верхнем углу.
+      </div>
+
+      <div class="custom-appid-bar">
+        <input type="text" class="custom-appid-input" id="custom-appid-input" placeholder="Введи любой App ID, чтобы открыть его в Steam...">
+        <button class="btn-steamdb" onclick="openCustomSteamDB()">Открыть в SteamDB</button>
+        <button class="btn-install" onclick="installCustomAppId()">Установить в Steam</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" class="search-input" id="search-input" placeholder="Поиск по названию, издателю или App ID..." oninput="handleSearch(this.value)">
+      </div>
+
+      <div class="controls-bar">
+        <div class="mode-switch">
+          <button class="filter-btn active" id="btn-all" onclick="setFilter('all', this)">Все</button>
+          <button class="filter-btn" id="btn-demo" onclick="setFilter('demo', this)">Демоверсии</button>
+          <button class="filter-btn" id="btn-f2p" onclick="setFilter('f2p', this)">Бесплатные игры</button>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" onclick="setMode('custom', this)">Карточки</button>
+          <button class="mode-btn" onclick="setMode('official', this)">Официальные &lt;iframe&gt;</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="cards-list" id="games-container"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://gbpiyrxcruypgsytetpb.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_GBSE8UtIJOdhwU0VXROX3A_VJm4OsTV";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const games = [
+      {
+        title: "Atomic Heart Demo",
+        type: "demo",
+        appId: 2407990,
+        parentId: 668580,
+        publisher: "Focus Entertainment / Mundfish",
+        desc: "Вступительная часть шутера в альтернативном СССР с полной русской озвучкой и субтитрами."
+      },
+      {
+        title: "Mafia II - Demo (Classic)",
+        type: "demo",
+        appId: 50280,
+        parentId: 50130,
+        publisher: "2K Games",
+        desc: "Классическая демоверсия с миссией «Бензопила» в Эмпайр-Бэй с полной русской локализацией."
+      },
+      {
+        title: "Mafia III Demo",
+        type: "demo",
+        appId: 600160,
+        parentId: 360430,
+        publisher: "2K",
+        desc: "Первый акт криминального боевика в Нью-Бордо с ограблением федерального резерва."
+      },
+      {
+        title: "DOOM (2016) Demo",
+        type: "demo",
+        appId: 479030,
+        parentId: 379720,
+        publisher: "Bethesda Softworks",
+        desc: "Первый уровень одиночной кампании культового шутера от id Software на русском языке."
+      },
+      {
+        title: "HITMAN World of Assassination Free Demo",
+        type: "demo",
+        appId: 1847520,
+        parentId: 1659040,
+        publisher: "IO Interactive",
+        desc: "Бесплатный стартовый пакет: тренировочный полигон МКА и первые миссии за Агента 47."
+      },
+      {
+        title: "Resident Evil 4 Chainsaw Demo",
+        type: "demo",
+        appId: 2231770,
+        parentId: 2050650,
+        publisher: "Capcom",
+        desc: "Вступительная глава ремейка Resident Evil 4 с обороной деревни без ограничения по времени."
+      },
+      {
+        title: "Resident Evil Village Gameplay Demo",
+        type: "demo",
+        appId: 1541780,
+        parentId: 1196590,
+        publisher: "Capcom",
+        desc: "Ознакомительный фрагмент с исследованием деревни и замка Димитреску."
+      },
+      {
+        title: "Resident Evil 2 \"1-Shot\" Demo",
+        type: "demo",
+        appId: 920570,
+        parentId: 883710,
+        publisher: "Capcom",
+        desc: "Демоверсия ремейка Resident Evil 2 в полицейском участке Раккун-Сити за Леона Кеннеди."
+      },
+      {
+        title: "TEKKEN 8 - DEMO",
+        type: "demo",
+        appId: 2524440,
+        parentId: 1778820,
+        publisher: "Bandai Namco",
+        desc: "Первая глава сюжетного режима и локальные бои за Дзина, Кадзую, Пола и Нину."
+      },
+      {
+        title: "Street Fighter™ 6 Demo",
+        type: "demo",
+        appId: 2154900,
+        parentId: 1364780,
+        publisher: "Capcom",
+        desc: "Создание собственного бойца, начало режима World Tour и поединки за Люка и Рю."
+      },
+      {
+        title: "Ghostrunner Demo",
+        type: "demo",
+        appId: 1249200,
+        parentId: 1139900,
+        publisher: "505 Games",
+        desc: "Динамичный киберпанк-экшен от первого лица с паркуром и боями на катанах."
+      },
+      {
+        title: "Forspoken Demo",
+        type: "demo",
+        appId: 2180150,
+        parentId: 1680880,
+        publisher: "Square Enix",
+        desc: "Ознакомительный фрагмент фэнтезийного экшена с магическим паркуром в мире Атии."
+      },
+      {
+        title: "Shadow of the Tomb Raider Demo",
+        type: "demo",
+        appId: 959130,
+        parentId: 750920,
+        publisher: "Crystal Dynamics",
+        desc: "Начальная глава приключений Лары Крофт в Мексике с гробницами и стелсом."
+      },
+      {
+        title: "The Sims™ 4",
+        type: "f2p",
+        appId: 1222670,
+        parentId: 1222670,
+        publisher: "Electronic Arts",
+        desc: "Базовая версия популярного симулятора жизни. Полностью бесплатна для установки."
+      },
+      {
+        title: "Apex Legends™",
+        type: "f2p",
+        appId: 1172470,
+        parentId: 1172470,
+        publisher: "Electronic Arts",
+        desc: "Командная королевская битва от Respawn Entertainment с уникальными легендами."
+      },
+      {
+        title: "Marvel Rivals",
+        type: "f2p",
+        appId: 2767030,
+        parentId: 2767030,
+        publisher: "NetEase Games",
+        desc: "Командный PvP-шутер 6 на 6 во вселенной Marvel с разрушаемым окружением."
+      },
+      {
+        title: "Overwatch® 2",
+        type: "f2p",
+        appId: 2357570,
+        parentId: 2357570,
+        publisher: "Blizzard Entertainment",
+        desc: "Бесплатный командный геройский шутер с десятками персонажей и рейтинговыми матчами."
+      },
+      {
+        title: "Fall Guys",
+        type: "f2p",
+        appId: 1097150,
+        parentId: 1097150,
+        publisher: "Mediatonic",
+        desc: "Весёлая многопользовательская аркада с полосой препятствий на выбывание."
+      },
+      {
+        title: "PUBG: BATTLEGROUNDS",
+        type: "f2p",
+        appId: 578080,
+        parentId: 578080,
+        publisher: "KRAFTON",
+        desc: "Классическая королевская битва на 100 игроков с реалистичной баллистикой."
+      },
+      {
+        title: "Halo Infinite (Мультиплеер)",
+        type: "f2p",
+        appId: 1240440,
+        parentId: 1240440,
+        publisher: "Xbox Game Studios",
+        desc: "Бесплатный сетевой режим футуристического шутера про Мастера Чифа."
+      },
+      {
+        title: "Destiny 2",
+        type: "f2p",
+        appId: 1085660,
+        parentId: 1085660,
+        publisher: "Bungie",
+        desc: "Научно-фантастический онлайн-шутер от первого лица с кооперативными рейдами."
+      },
+      {
+        title: "eFootball™",
+        type: "f2p",
+        appId: 1665460,
+        parentId: 1665460,
+        publisher: "KONAMI",
+        desc: "Бесплатный футбольный симулятор (бывший PES) с онлайн-лигами и реальными клубами."
+      },
+      {
+        title: "Brawlhalla",
+        type: "f2p",
+        appId: 291550,
+        parentId: 291550,
+        publisher: "Ubisoft",
+        desc: "Динамичный 2D-файтинг на платформах до 8 игроков по сети или на одном экране."
+      },
+      {
+        title: "LOST ARK",
+        type: "f2p",
+        appId: 1599340,
+        parentId: 1599340,
+        publisher: "Amazon Games",
+        desc: "Масштабная изометрическая MMORPG с зрелищной боевой системой и морскими путешествиями."
+      },
+      {
+        title: "MultiVersus",
+        type: "f2p",
+        appId: 1818750,
+        parentId: 1818750,
+        publisher: "Warner Bros. Games",
+        desc: "Платформенный файтинг-кроссовер с персонажами вселенных DC, Looney Tunes и других."
+      },
+      {
+        title: "THE FINALS",
+        type: "f2p",
+        appId: 2073850,
+        parentId: 2073850,
+        publisher: "Embark Studios",
+        desc: "Динамичный командный шутер с тотальной разрушаемостью арен."
+      },
+      {
+        title: "World of Tanks Blitz",
+        type: "f2p",
+        appId: 444200,
+        parentId: 444200,
+        publisher: "Wargaming Group Limited",
+        desc: "Кроссплатформенный танковый онлайн-экшен в формате боёв 7 на 7."
+      },
+      {
+        title: "Skate.",
+        type: "f2p",
+        appId: 3354750,
+        parentId: 3354750,
+        publisher: "Electronic Arts",
+        desc: "Бесплатный симулятор скейтбординга в открытом городе Сан-Ванстердам."
+      }
+    ];
+
+    let currentUser = null;
+    let currentFilter = "all";
+    let searchQuery = "";
+    let openReviewsIds = new Set();
+    let selectedVotes = {};
+    let allReviewsMap = {};
+
+    const googleIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24"> <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/> <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6.01-2.19-7-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/> <path fill="#FBBC05" d="M5 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l3.99-3.14Z"/> <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l3.99 3.14c.99-2.95 3.75-5.22 7-5.22Z"/> </svg>`;
+
+    function installCustomAppId() {
+      const val = document.getElementById("custom-appid-input").value.trim();
+      if (!val || isNaN(val)) {
+        alert("Введи числовой App ID!");
+        return;
+      }
+      window.location.href = `steam://install/${val}`;
+    }
+
+    function openCustomSteamDB() {
+      const val = document.getElementById("custom-appid-input").value.trim();
+      if (!val || isNaN(val)) {
+        alert("Введи числовой App ID!");
+        return;
+      }
+      window.open(`https://steamdb.info/app/${val}/`, "_blank");
+    }
+
+    async function signInWithGoogle() {
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) {
+        alert("Ошибка входа через Google: " + error.message);
+      }
+    }
+
+    async function signOutUser() {
+      await sb.auth.signOut();
+      currentUser = null;
+      renderAuthBar();
+      renderGames();
+    }
+
+    function renderAuthBar() {
+      const authBar = document.getElementById("auth-bar");
+      if (currentUser) {
+        const meta = currentUser.user_metadata || {};
+        const name = meta.full_name || meta.name || currentUser.email.split("@")[0];
+        const avatar = meta.avatar_url || "https://gravatar.com";
+        authBar.innerHTML = `<div class="user-profile"> <img class="user-avatar" src="${escapeHtml(avatar)}" alt="Avatar"> <div class="user-details"> <span class="user-name">${escapeHtml(name)}</span> <span class="user-email">${escapeHtml(currentUser.email || "")}</span> </div> <button class="btn-logout" onclick="signOutUser()">Выйти</button> </div>`;
+      } else {
+        authBar.innerHTML = `<button class="btn-google-login" onclick="signInWithGoogle()"> ${googleIconSvg} Войти через Google </button>`;
+      }
+    }
+
+    async function loadReviewsFromSupabase() {
+      const { data, error } = await sb
+        .from("reviews")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) {
+        console.error("Ошибка загрузки отзывов:", error);
+        return;
+      }
+      allReviewsMap = {};
+      (data || []).forEach(row => {
+        if (!allReviewsMap[row.app_id]) {
+          allReviewsMap[row.app_id] = [];
+        }
+        allReviewsMap[row.app_id].push(row);
+      });
+      renderGames();
+    }
+
+    function toggleReviews(appId) {
+      if (openReviewsIds.has(appId)) {
+        openReviewsIds.delete(appId);
+      } else {
+        openReviewsIds.add(appId);
+      }
+      renderGames();
+    }
+
+    function selectVote(appId, vote) {
+      selectedVotes[appId] = vote;
+      renderGames();
+    }
+
+    async function submitReview(appId) {
+      if (!currentUser) {
+        signInWithGoogle();
+        return;
+      }
+      const textarea = document.getElementById(`review-text-${appId}`);
+      const text = textarea.value.trim();
+      if (!text) {
+        alert("Напиши текст отзыва!");
+        return;
+      }
+      const meta = currentUser.user_metadata || {};
+      const authorName = meta.full_name || meta.name || currentUser.email.split("@")[0];
+      const avatarUrl = meta.avatar_url || "";
+      const { error } = await sb.from("reviews").insert({
+        app_id: String(appId),
+        user_id: currentUser.id,
+        author: authorName,
+        avatar_url: avatarUrl,
+        vote: selectedVotes[appId] || "up",
+        text: text
+      });
+      if (error) {
+        alert("Не удалось сохранить отзыв: " + error.message);
+        return;
+      }
+      openReviewsIds.add(appId);
+      await loadReviewsFromSupabase();
+    }
+
+    async function deleteReview(reviewId) {
+      if (!confirm("Удалить твой отзыв?")) return;
+      const { error } = await sb.from("reviews").delete().eq("id", reviewId);
+      if (error) {
+        alert("Ошибка удаления: " + error.message);
+        return;
+      }
+      await loadReviewsFromSupabase();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateCounters() {
+      const demoCount = games.filter(g => g.type === "demo").length;
+      const f2pCount = games.filter(g => g.type === "f2p").length;
+      document.getElementById("btn-all").textContent = `Все (${games.length})`;
+      document.getElementById("btn-demo").textContent = `Демоверсии (${demoCount})`;
+      document.getElementById("btn-f2p").textContent = `Бесплатные игры (${f2pCount})`;
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderGames();
+    }
+
+    function renderGames() {
+      const container = document.getElementById("games-container");
+      container.innerHTML = "";
+      const filtered = games.filter(g => {
+        const matchesType = currentFilter === "all" || g.type === currentFilter;
+        const matchesSearch = !searchQuery ||
+          g.title.toLowerCase().includes(searchQuery) ||
+          g.publisher.toLowerCase().includes(searchQuery) ||
+          String(g.appId).includes(searchQuery);
+        return matchesType && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">По запросу «${escapeHtml(searchQuery)}» ничего не найдено.</div>`;
+        return;
+      }
+
+      filtered.forEach(game => {
+        const headerImg = `https://steamstatic.com${game.parentId}/header.jpg`;
+        const typeLabel = game.type === "demo" ? "ДЕМО" : "FREE TO PLAY";
+        const typeClass = game.type === "demo" ? "demo" : "";
+        const gameReviews = allReviewsMap[String(game.appId)] || [];
+        const isOpen = openReviewsIds.has(game.appId);
+        const currentVote = selectedVotes[game.appId] || "up";
+
+        const reviewsHtml = gameReviews.length > 0
+          ? gameReviews.map(r => {
+              const dateStr = new Date(r.created_at).toLocaleDateString("ru-RU");
+              const avatarHtml = r.avatar_url
+                ? `<img class="review-mini-avatar" src="${escapeHtml(r.avatar_url)}" alt="">`
+                : "";
+              const isOwner = currentUser && currentUser.id === r.user_id;
+              const deleteBtnHtml = isOwner
+                ? `<button type="button" class="btn-delete-review" onclick="deleteReview(${r.id})">🗑 Удалить</button>`
+                : "";
+              return `<div class="review-item ${r.vote === 'down' ? 'negative' : ''}"> <div class="review-header"> <span class="review-author-box"> ${avatarHtml} <span class="review-author">${escapeHtml(r.author)}</span> — <span class="${r.vote === 'up' ? 'review-badge-up' : 'review-badge-down'}"> ${r.vote === 'up' ? '👍 Рекомендую' : '👎 Не рекомендую'} </span> </span> <span>${dateStr} ${deleteBtnHtml}</span> </div> <div class="review-text">${escapeHtml(r.text)}</div> </div>`;
+            }).join("")
+          : `<div style="font-size:12px; color:#67707b;">Пока нет отзывов. Будь первым!</div>`;
+
+        const userMeta = currentUser?.user_metadata || {};
+        const displayUserName = userMeta.full_name || userMeta.name || currentUser?.email?.split("@")[0] || "";
+        const formHtml = currentUser
+          ? `<div class="review-form"> <textarea id="review-text-${game.appId}" placeholder="Напиши свой отзыв об игре от имени ${escapeHtml(displayUserName)}..."></textarea> <div class="review-form-controls"> <div class="vote-btns"> <button type="button" class="vote-btn ${currentVote === 'up' ? 'selected-up' : ''}" onclick="selectVote(${game.appId}, 'up')">👍 Рекомендую</button> <button type="button" class="vote-btn ${currentVote === 'down' ? 'selected-down' : ''}" onclick="selectVote(${game.appId}, 'down')">👎 Не рекомендую</button> </div> <button type="button" class="btn-submit-review" onclick="submitReview(${game.appId})">Опубликовать отзыв</button> </div> </div>`
+          : `<div class="review-login-prompt"> <span>Чтобы оставить отзыв, нужно войти через Google.</span> <button class="btn-google-login" style="padding: 5px 10px; font-size: 12px;" onclick="signInWithGoogle()"> ${googleIconSvg} Войти </button> </div>`;
+
+        container.innerHTML += `
+          <div class="game-card-wrapper">
+            <div class="steam-widget">
+              <img src="${headerImg}" alt="${game.title}">
+              <div class="widget-info">
+                <div class="widget-title">
+                  ${game.title}
+                  <span class="badge-type ${typeClass}">${typeLabel}</span>
+                  <span class="badge">${game.publisher}</span>
+                </div>
+                <div class="widget-desc">${game.desc}</div>
+                <div class="widget-footer">
+                  <span class="appid-label">App ID: ${game.appId}</span>
+                  <div class="actions">
+                    <button class="btn-reviews-toggle" onclick="toggleReviews(${game.appId})">💬 Отзывы (${gameReviews.length})</button>
+                    <a class="btn-steamdb" href="https://steamdb.info/app/${game.appId}/" target="_blank" rel="noopener">SteamDB</a>
+                    <a class="btn-install" href="steam://install/${game.appId}">Установить в Steam</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="reviews-section ${isOpen ? 'open' : ''}">
+              ${formHtml}
+              <div class="reviews-list">${reviewsHtml}</div>
+            </div>
+          </div>
+
+          <div class="iframe-box">
+            <iframe src="https://store.steampowered.com/widget/${game.appId}/" frameborder="0" width="646" height="190"></iframe>
+          </div>
+        `;
+      });
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGames();
+    }
+
+    function setMode(mode, btn) {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.body.classList.toggle("official-mode", mode === "official");
+    }
+
+    async function initApp() {
+      updateCounters();
+      renderGames();
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session?.user || null;
+      renderAuthBar();
+      sb.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user || null;
+        renderAuthBar();
+        renderGames();
+      });
+      await loadReviewsFromSupabase();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
