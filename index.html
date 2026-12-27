@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Steam Catalog — Недоступные в РФ демки и F2P-игры</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -36,12 +35,12 @@
       border: 1px solid #2a475e;
     }
 
-    .btn-google-login {
-      background: #ffffff;
-      color: #1f1f1f;
+    .btn-login {
+      background: linear-gradient(90deg, #4c6b22 0%, #75b022 100%);
+      color: #ffffff;
       border: none;
-      padding: 8px 14px;
-      border-radius: 4px;
+      padding: 8px 16px;
+      border-radius: 3px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -51,8 +50,8 @@
       transition: 0.15s;
     }
 
-    .btn-google-login:hover {
-      background: #e8eef5;
+    .btn-login:hover {
+      background: linear-gradient(90deg, #5d8229 0%, #8ed629 100%);
     }
 
     .user-profile {
@@ -61,13 +60,17 @@
       gap: 10px;
     }
 
-    .user-avatar {
+    .user-avatar-badge {
       width: 34px;
       height: 34px;
-      border-radius: 50%;
+      border-radius: 4px;
       border: 2px solid #57cbde;
       background: #2a475e;
-      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
     }
 
     .user-details {
@@ -81,7 +84,7 @@
       font-size: 14px;
     }
 
-    .user-email {
+    .user-status {
       color: #8f98a0;
       font-size: 11px;
     }
@@ -515,12 +518,6 @@
       flex-wrap: wrap;
     }
 
-    .review-mini-avatar {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-    }
-
     .review-author {
       color: #57cbde;
       font-weight: 600;
@@ -577,6 +574,97 @@
 
     body.official-mode .iframe-box {
       display: block;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #171a21;
+      border: 1px solid #3c5d78;
+      border-radius: 6px;
+      max-width: 390px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-box h2 {
+      color: #ffffff;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: #8f98a0;
+      margin-bottom: 14px;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: #2a475e;
+      border: 1px solid #4c6b8a;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 3px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: #66c0f4;
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      justify-content: space-between;
+    }
+
+    .avatar-opt {
+      flex: 1;
+      background: #2a475e;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      padding: 6px;
+      font-size: 20px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .avatar-opt.selected {
+      border-color: #66c0f4;
+      background: #355873;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-modal-cancel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid #3c5d78;
+      color: #c7d5e0;
+      padding: 8px 14px;
+      border-radius: 3px;
+      font-size: 13px;
+      cursor: pointer;
     }
 
     @media (max-width: 620px) {
@@ -638,11 +726,26 @@
     <div class="cards-list" id="games-container"></div>
   </div>
 
-  <script>
-    const SUPABASE_URL = "https://gbpiyrxcruypgsytetpb.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_GBSE8UtIJOdhwU0VXROX3A_VJm4OsTV";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box">
+      <h2>Вход по никнейму</h2>
+      <p>Выбери значок и введи свой ник, чтобы писать отзывы под играми:</p>
+      <div class="avatar-picker">
+        <button type="button" class="avatar-opt selected" onclick="pickAvatar(this, '🎮')">🎮</button>
+        <button type="button" class="avatar-opt" onclick="pickAvatar(this, '🚀')">🚀</button>
+        <button type="button" class="avatar-opt" onclick="pickAvatar(this, '🐺')">🐺</button>
+        <button type="button" class="avatar-opt" onclick="pickAvatar(this, '🔥')">🔥</button>
+        <button type="button" class="avatar-opt" onclick="pickAvatar(this, '👾')">👾</button>
+      </div>
+      <input type="text" class="modal-input" id="nick-input" placeholder="Твой никнейм">
+      <div class="modal-actions">
+        <button type="button" class="btn-login" onclick="submitNickLogin()">Войти</button>
+        <button type="button" class="btn-modal-cancel" onclick="closeLoginModal()">Отмена</button>
+      </div>
+    </div>
+  </div>
 
+  <script>
     const games = [
       {
         title: "Atomic Heart Demo",
@@ -870,14 +973,77 @@
       }
     ];
 
-    let currentUser = null;
+    let selectedAvatar = "🎮";
     let currentFilter = "all";
     let searchQuery = "";
     let openReviewsIds = new Set();
     let selectedVotes = {};
-    let allReviewsMap = {};
 
-    const googleIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24"> <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/> <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6.01-2.19-7-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/> <path fill="#FBBC05" d="M5 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l3.99-3.14Z"/> <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l3.99 3.14c.99-2.95 3.75-5.22 7-5.22Z"/> </svg>`;
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem("steam_cat_nick_user"));
+      } catch {
+        return null;
+      }
+    }
+
+    function getAllReviews() {
+      try {
+        return JSON.parse(localStorage.getItem("steam_cat_nick_reviews")) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAllReviews(obj) {
+      localStorage.setItem("steam_cat_nick_reviews", JSON.stringify(obj));
+    }
+
+    function openLoginModal() {
+      document.getElementById("login-modal").classList.add("open");
+      setTimeout(() => document.getElementById("nick-input").focus(), 50);
+    }
+
+    function closeLoginModal() {
+      document.getElementById("login-modal").classList.remove("open");
+    }
+
+    function pickAvatar(btn, emoji) {
+      selectedAvatar = emoji;
+      document.querySelectorAll(".avatar-opt").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function submitNickLogin() {
+      const nick = document.getElementById("nick-input").value.trim();
+      if (!nick) {
+        alert("Введи свой никнейм!");
+        return;
+      }
+      localStorage.setItem("steam_cat_nick_user", JSON.stringify({
+        nick: nick,
+        avatar: selectedAvatar
+      }));
+      closeLoginModal();
+      renderAuthBar();
+      renderGames();
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("steam_cat_nick_user");
+      renderAuthBar();
+      renderGames();
+    }
+
+    function renderAuthBar() {
+      const authBar = document.getElementById("auth-bar");
+      const user = getCurrentUser();
+      if (user) {
+        authBar.innerHTML = `<div class="user-profile"> <div class="user-avatar-badge">${escapeHtml(user.avatar || "🎮")}</div> <div class="user-details"> <span class="user-name">${escapeHtml(user.nick)}</span> <span class="user-status">В сети</span> </div> <button type="button" class="btn-logout" onclick="logoutUser()">Выйти</button> </div>`;
+      } else {
+        authBar.innerHTML = `<button type="button" class="btn-login" onclick="openLoginModal()"> 👤 Войти по нику </button>`;
+      }
+    }
 
     function installCustomAppId() {
       const val = document.getElementById("custom-appid-input").value.trim();
@@ -897,56 +1063,6 @@
       window.open(`https://steamdb.info/app/${val}/`, "_blank");
     }
 
-    async function signInWithGoogle() {
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin + window.location.pathname
-        }
-      });
-      if (error) {
-        alert("Ошибка входа через Google: " + error.message);
-      }
-    }
-
-    async function signOutUser() {
-      await sb.auth.signOut();
-      currentUser = null;
-      renderAuthBar();
-      renderGames();
-    }
-
-    function renderAuthBar() {
-      const authBar = document.getElementById("auth-bar");
-      if (currentUser) {
-        const meta = currentUser.user_metadata || {};
-        const name = meta.full_name || meta.name || currentUser.email.split("@")[0];
-        const avatar = meta.avatar_url || "https://gravatar.com";
-        authBar.innerHTML = `<div class="user-profile"> <img class="user-avatar" src="${escapeHtml(avatar)}" alt="Avatar"> <div class="user-details"> <span class="user-name">${escapeHtml(name)}</span> <span class="user-email">${escapeHtml(currentUser.email || "")}</span> </div> <button class="btn-logout" onclick="signOutUser()">Выйти</button> </div>`;
-      } else {
-        authBar.innerHTML = `<button class="btn-google-login" onclick="signInWithGoogle()"> ${googleIconSvg} Войти через Google </button>`;
-      }
-    }
-
-    async function loadReviewsFromSupabase() {
-      const { data, error } = await sb
-        .from("reviews")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) {
-        console.error("Ошибка загрузки отзывов:", error);
-        return;
-      }
-      allReviewsMap = {};
-      (data || []).forEach(row => {
-        if (!allReviewsMap[row.app_id]) {
-          allReviewsMap[row.app_id] = [];
-        }
-        allReviewsMap[row.app_id].push(row);
-      });
-      renderGames();
-    }
-
     function toggleReviews(appId) {
       if (openReviewsIds.has(appId)) {
         openReviewsIds.delete(appId);
@@ -961,9 +1077,10 @@
       renderGames();
     }
 
-    async function submitReview(appId) {
-      if (!currentUser) {
-        signInWithGoogle();
+    function submitReview(appId) {
+      const user = getCurrentUser();
+      if (!user) {
+        openLoginModal();
         return;
       }
       const textarea = document.getElementById(`review-text-${appId}`);
@@ -972,33 +1089,33 @@
         alert("Напиши текст отзыва!");
         return;
       }
-      const meta = currentUser.user_metadata || {};
-      const authorName = meta.full_name || meta.name || currentUser.email.split("@")[0];
-      const avatarUrl = meta.avatar_url || "";
-      const { error } = await sb.from("reviews").insert({
-        app_id: String(appId),
-        user_id: currentUser.id,
-        author: authorName,
-        avatar_url: avatarUrl,
-        vote: selectedVotes[appId] || "up",
-        text: text
-      });
-      if (error) {
-        alert("Не удалось сохранить отзыв: " + error.message);
-        return;
+      const allReviews = getAllReviews();
+      const key = String(appId);
+      if (!allReviews[key]) {
+        allReviews[key] = [];
       }
+      allReviews[key].unshift({
+        id: Date.now(),
+        author: user.nick,
+        avatar: user.avatar || "🎮",
+        vote: selectedVotes[appId] || "up",
+        text: text,
+        date: new Date().toLocaleDateString("ru-RU")
+      });
+      saveAllReviews(allReviews);
       openReviewsIds.add(appId);
-      await loadReviewsFromSupabase();
+      renderGames();
     }
 
-    async function deleteReview(reviewId) {
-      if (!confirm("Удалить твой отзыв?")) return;
-      const { error } = await sb.from("reviews").delete().eq("id", reviewId);
-      if (error) {
-        alert("Ошибка удаления: " + error.message);
-        return;
+    function deleteReview(appId, reviewId) {
+      if (!confirm("Удалить этот отзыв?")) return;
+      const allReviews = getAllReviews();
+      const key = String(appId);
+      if (allReviews[key]) {
+        allReviews[key] = allReviews[key].filter(r => r.id !== reviewId);
+        saveAllReviews(allReviews);
       }
-      await loadReviewsFromSupabase();
+      renderGames();
     }
 
     function escapeHtml(str) {
@@ -1025,6 +1142,8 @@
     function renderGames() {
       const container = document.getElementById("games-container");
       container.innerHTML = "";
+      const user = getCurrentUser();
+      const allReviews = getAllReviews();
       const filtered = games.filter(g => {
         const matchesType = currentFilter === "all" || g.type === currentFilter;
         const matchesSearch = !searchQuery ||
@@ -1043,29 +1162,23 @@
         const headerImg = `https://steamstatic.com${game.parentId}/header.jpg`;
         const typeLabel = game.type === "demo" ? "ДЕМО" : "FREE TO PLAY";
         const typeClass = game.type === "demo" ? "demo" : "";
-        const gameReviews = allReviewsMap[String(game.appId)] || [];
+        const gameReviews = allReviews[String(game.appId)] || [];
         const isOpen = openReviewsIds.has(game.appId);
         const currentVote = selectedVotes[game.appId] || "up";
 
         const reviewsHtml = gameReviews.length > 0
           ? gameReviews.map(r => {
-              const dateStr = new Date(r.created_at).toLocaleDateString("ru-RU");
-              const avatarHtml = r.avatar_url
-                ? `<img class="review-mini-avatar" src="${escapeHtml(r.avatar_url)}" alt="">`
-                : "";
-              const isOwner = currentUser && currentUser.id === r.user_id;
+              const isOwner = user && user.nick === r.author;
               const deleteBtnHtml = isOwner
-                ? `<button type="button" class="btn-delete-review" onclick="deleteReview(${r.id})">🗑 Удалить</button>`
+                ? `<button type="button" class="btn-delete-review" onclick="deleteReview(${game.appId}, ${r.id})">🗑 Удалить</button>`
                 : "";
-              return `<div class="review-item ${r.vote === 'down' ? 'negative' : ''}"> <div class="review-header"> <span class="review-author-box"> ${avatarHtml} <span class="review-author">${escapeHtml(r.author)}</span> — <span class="${r.vote === 'up' ? 'review-badge-up' : 'review-badge-down'}"> ${r.vote === 'up' ? '👍 Рекомендую' : '👎 Не рекомендую'} </span> </span> <span>${dateStr} ${deleteBtnHtml}</span> </div> <div class="review-text">${escapeHtml(r.text)}</div> </div>`;
+              return `<div class="review-item ${r.vote === 'down' ? 'negative' : ''}"> <div class="review-header"> <span class="review-author-box"> <span>${escapeHtml(r.avatar || "🎮")}</span> <span class="review-author">${escapeHtml(r.author)}</span> — <span class="${r.vote === 'up' ? 'review-badge-up' : 'review-badge-down'}"> ${r.vote === 'up' ? '👍 Рекомендую' : '👎 Не рекомендую'} </span> </span> <span>${r.date} ${deleteBtnHtml}</span> </div> <div class="review-text">${escapeHtml(r.text)}</div> </div>`;
             }).join("")
           : `<div style="font-size:12px; color:#67707b;">Пока нет отзывов. Будь первым!</div>`;
 
-        const userMeta = currentUser?.user_metadata || {};
-        const displayUserName = userMeta.full_name || userMeta.name || currentUser?.email?.split("@")[0] || "";
-        const formHtml = currentUser
-          ? `<div class="review-form"> <textarea id="review-text-${game.appId}" placeholder="Напиши свой отзыв об игре от имени ${escapeHtml(displayUserName)}..."></textarea> <div class="review-form-controls"> <div class="vote-btns"> <button type="button" class="vote-btn ${currentVote === 'up' ? 'selected-up' : ''}" onclick="selectVote(${game.appId}, 'up')">👍 Рекомендую</button> <button type="button" class="vote-btn ${currentVote === 'down' ? 'selected-down' : ''}" onclick="selectVote(${game.appId}, 'down')">👎 Не рекомендую</button> </div> <button type="button" class="btn-submit-review" onclick="submitReview(${game.appId})">Опубликовать отзыв</button> </div> </div>`
-          : `<div class="review-login-prompt"> <span>Чтобы оставить отзыв, нужно войти через Google.</span> <button class="btn-google-login" style="padding: 5px 10px; font-size: 12px;" onclick="signInWithGoogle()"> ${googleIconSvg} Войти </button> </div>`;
+        const formHtml = user
+          ? `<div class="review-form"> <textarea id="review-text-${game.appId}" placeholder="Напиши свой отзыв об игре от имени ${escapeHtml(user.nick)}..."></textarea> <div class="review-form-controls"> <div class="vote-btns"> <button type="button" class="vote-btn ${currentVote === 'up' ? 'selected-up' : ''}" onclick="selectVote(${game.appId}, 'up')">👍 Рекомендую</button> <button type="button" class="vote-btn ${currentVote === 'down' ? 'selected-down' : ''}" onclick="selectVote(${game.appId}, 'down')">👎 Не рекомендую</button> </div> <button type="button" class="btn-submit-review" onclick="submitReview(${game.appId})">Опубликовать отзыв</button> </div> </div>`
+          : `<div class="review-login-prompt"> <span>Чтобы оставить отзыв, введи свой никнейм.</span> <button type="button" class="btn-login" style="padding: 5px 12px; font-size: 12px;" onclick="openLoginModal()"> Войти по нику </button> </div>`;
 
         container.innerHTML += `
           <div class="game-card-wrapper">
@@ -1114,21 +1227,9 @@
       document.body.classList.toggle("official-mode", mode === "official");
     }
 
-    async function initApp() {
-      updateCounters();
-      renderGames();
-      const { data: { session } } = await sb.auth.getSession();
-      currentUser = session?.user || null;
-      renderAuthBar();
-      sb.auth.onAuthStateChange((_event, session) => {
-        currentUser = session?.user || null;
-        renderAuthBar();
-        renderGames();
-      });
-      await loadReviewsFromSupabase();
-    }
-
-    initApp();
+    renderAuthBar();
+    updateCounters();
+    renderGames();
   </script>
 </body>
 </html>
