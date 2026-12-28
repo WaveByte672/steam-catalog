@@ -340,6 +340,7 @@
       font-weight: 700;
     }
 
+    /* Плавающая нижняя панель сравнения */
     .compare-dock {
       position: fixed;
       bottom: 0;
@@ -430,6 +431,7 @@
       cursor: pointer;
     }
 
+    /* Модальное окно таблицы сравнения и табло счёта */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -449,9 +451,9 @@
       background: #171a21;
       border: 1px solid #3c5d78;
       border-radius: 6px;
-      max-width: 920px;
+      max-width: 960px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow: auto;
       padding: 20px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
@@ -480,797 +482,1099 @@
     }
 
     .scoreboard-banner {
-      background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
-      border: 1px solid #66c0f4;
-      border-radius: 6px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
+Используйте код с осторожностью.
+background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
+border: 1px solid #66c0f4;
+border-radius: 6px;
+padding: 14px 16px;
+margin-bottom: 16px;
+text-align: center;
+}
+.scoreboard-title {
+font-size: 17px;
+font-weight: 800;
+color: #a4d007;
+margin-bottom: 6px;
+}
+.scoreboard-score {
+font-size: 24px;
+font-weight: 900;
+color: #ffffff;
+letter-spacing: 1.5px;
+margin-bottom: 4px;
+}
+.scoreboard-sub {
+font-size: 12px;
+color: #acb2b8;
+}
+.compare-table-wrap {
+overflow-x: auto;
+}
+.compare-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 13px;
+}
+.compare-table th, .compare-table td {
+border: 1px solid #2a475e;
+padding: 10px 12px;
+text-align: left;
+vertical-align: top;
+}
+.compare-table th {
+background: #1b2838;
+color: #8f98a0;
+width: 175px;
+font-weight: 600;
+}
+.compare-table td {
+background: #141d26;
+color: #c7d5e0;
+min-width: 185px;
+}
+.compare-table td.winner-col {
+background: rgba(117, 176, 34, 0.08);
+border-color: rgba(164, 208, 7, 0.35);
+}
+/* Подсветка выигравшего фактора белым и проигравшего серым */
+.factor-win {
+color: #ffffff;
+font-weight: 700;
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+}
+.factor-lose {
+color: #67707b;
+font-weight: 400;
+}
+.factor-tie {
+color: #c7d5e0;
+}
+.winner-crown {
+display: inline-block;
+background: #75b022;
+color: #ffffff;
+font-size: 11px;
+font-weight: 700;
+padding: 2px 7px;
+border-radius: 3px;
+margin-bottom: 6px;
+}
+.score-pill {
+display: inline-block;
+background: #2a475e;
+color: #66c0f4;
+font-weight: 700;
+padding: 3px 9px;
+border-radius: 10px;
+font-size: 12px;
+margin-top: 6px;
+}
+.compare-game-img {
+width: 100%;
+max-width: 200px;
+border-radius: 3px;
+margin-bottom: 8px;
+display: block;
+}
+.compare-game-name {
+color: #ffffff;
+font-weight: 700;
+font-size: 14px;
+}
+.iframe-box {
+display: none;
+background: #171a21;
+border-radius: 4px;
+padding: 10px;
+overflow-x: auto;
+border: 1px solid #2a475e;
+}
+.iframe-box iframe {
+display: block;
+margin: 0 auto;
+}
+body.official-mode .game-card-wrapper {
+display: none;
+}
+body.official-mode .iframe-box {
+display: block;
+}
+@media (max-width: 620px) {
+.steam-widget {
+flex-direction: column;
+align-items: flex-start;
+}
+.cover-wrap {
+width: 100%;
+height: auto;
+aspect-ratio: 460 / 215;
+}
+}
 
-    .scoreboard-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #a4d007;
-      margin-bottom: 6px;
-    }
 
-    .scoreboard-score {
-      font-size: 22px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
+Steam: Демки и F2P-игры, недоступные в РФ
+Прямой запуск загрузки через клиент Steam по протоколу steam://install/
+⚠️ Важное предупреждение: при нажатии «Установить в Steam» некоторые бесплатные игры (Free-to-Play) на российском аккаунте могут выдать ошибку «Произошла ошибка при обновлении (Нет лицензии)», потому что на аккаунт не добавлена бесплатная подписка. Демоверсии обычно качаются сразу, а для проблемных F2P-игр откройте страницу по кнопке SteamDB и нажмите Install в правом верхнем углу.
+Открыть в SteamDB
+Установить в Steam
+Все
+Демоверсии
+Бесплатные игры
+Карточки
+Официальные <iframe>
 
-    .scoreboard-sub {
-      font-size: 12px;
-      color: #acb2b8;
-    }
 
-    .compare-table-wrap {
-      overflow-x: auto;
-    }
+Очистить
+Сравнить
 
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
 
-    .compare-table th, .compare-table td {
-      border: 1px solid #2a475e;
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
+⚖️ Сравнение игр по 10 факторам
+✕ Закрыть
 
-    .compare-table th {
-      background: #1b2838;
-      color: #8f98a0;
-      width: 150px;
-      font-weight: 600;
-    }
 
-    .compare-table td {
-      background: #141d26;
-      color: #d6dee6;
-      min-width: 180px;
-    }
 
-    .compare-table td.winner-col {
-      background: rgba(117, 176, 34, 0.12);
-      border-color: rgba(164, 208, 7, 0.45);
-    }
 
-    .winner-crown {
-      display: inline-block;
-      background: #75b022;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 3px;
-      margin-bottom: 6px;
-    }
+const games = [
+// ДЕмОВЕРСИИ
+{
+title: "Atomic Heart Demo",
+type: "demo",
+size: "~22 ГБ",
+sizeGb: 22,
+genre: "Шутер от 1-го лица / RPG",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Средний / Игровой ПК",
+pcScore: 1,
+duration: "40–60 минут (пролог)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2023,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "84% (Очень положительные)",
+ratingScore: 84,
+appId: 2407990,
+parentId: 668580,
+publisher: "Focus Entertainment / Mundfish",
+desc: "Вступительная часть шутера в альтернативном СССР с полной русской озвучкой и субтитрами."
+},
+{
+title: "Mafia II - Demo (Classic)",
+type: "demo",
+size: "~1.2 ГБ",
+sizeGb: 1.2,
+genre: "Экшен от 3-го лица",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Любой слабый ПК / ноутбук",
+pcScore: 2,
+duration: "30–45 минут (1 миссия)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2010,
+gamepad: "Частичная поддержка",
+gamepadScore: 0,
+rating: "94% (Крайне положительные)",
+ratingScore: 94,
+appId: 50280,
+parentId: 50130,
+publisher: "2K Games",
+desc: "Классическая демоверсия с миссией «Бензопила» в Эмпайр-Бэй с полной русской локализацией."
+},
+{
+title: "Mafia III Demo",
+type: "demo",
+size: "~24 ГБ",
+sizeGb: 24,
+genre: "Экшен от 3-го лица",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "60–90 минут (первый акт)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2017,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "58% (Смешанные)",
+ratingScore: 58,
+appId: 600160,
+parentId: 360430,
+publisher: "2K",
+desc: "Первый акт криминального боевика в Нью-Бордо с ограблением федерального резерва."
+},
+{
+title: "DOOM (2016) Demo",
+type: "demo",
+size: "~8 ГБ",
+sizeGb: 8,
+genre: "Шутер от 1-го лица",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Подойдёт для слабого ПК",
+pcScore: 2,
+duration: "30–40 минут (1 уровень)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2016,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "95% (Крайне положительные)",
+ratingScore: 95,
+appId: 479030,
+parentId: 379720,
+publisher: "Bethesda Softworks",
+desc: "Первый уровень одиночной кампании культового шутера от id Software на русском языке."
+},
+{
+title: "HITMAN World of Assassination Free Demo",
+type: "demo",
+size: "~12 ГБ",
+sizeGb: 12,
+genre: "Стелс-экшен",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "1–2 часа (тренировка + Дубай)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2021,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "87% (Очень положительные)",
+ratingScore: 87,
+appId: 1847520,
+parentId: 1659040,
+publisher: "IO Interactive",
+desc: "Бесплатный стартовый пакет: тренировочный полигон МКА и первые миссии за Агента 47."
+},
+{
+title: "Resident Evil 4 Chainsaw Demo",
+type: "demo",
+size: "~11 ГБ",
+sizeGb: 11,
+genre: "Survival Horror",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Средний / Игровой ПК",
+pcScore: 1,
+duration: "25–40 минут (деревня)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2023,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "97% (Крайне положительные)",
+ratingScore: 97,
+appId: 2231770,
+parentId: 2050650,
+publisher: "Capcom",
+desc: "Вступительная глава ремейка Resident Evil 4 с обороной деревни без ограничения по времени."
+},
+{
+title: "Resident Evil Village Gameplay Demo",
+type: "demo",
+size: "~10 ГБ",
+sizeGb: 10,
+genre: "Survival Horror",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Средний / Игровой ПК",
+pcScore: 1,
+duration: "60 минут (деревня и замок)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2021,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "95% (Крайне положительные)",
+ratingScore: 95,
+appId: 1541780,
+parentId: 1196590,
+publisher: "Capcom",
+desc: "Ознакомительный фрагмент с исследованием деревни и замка Димитреску."
+},
+{
+title: "Resident Evil 2 "1-Shot" Demo",
+type: "demo",
+size: "~8 ГБ",
+sizeGb: 8,
+genre: "Survival Horror",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Подойдёт для слабого ПК",
+pcScore: 2,
+duration: "30 минут (участок R.P.D.)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2019,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "97% (Крайне положительные)",
+ratingScore: 97,
+appId: 920570,
+parentId: 883710,
+publisher: "Capcom",
+desc: "Демоверсия ремейка Resident Evil 2 в полицейском участке Раккун-Сити за Леона Кеннеди."
+},
+{
+title: "TEKKEN 8 - DEMO",
+type: "demo",
+size: "~28 ГБ",
+sizeGb: 28,
+genre: "Файтинг",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Одиночная + PvP на 1 экране",
+modeScore: 2,
+pcReq: "Игровой ПК",
+pcScore: 0,
+duration: "Безлимитные бои (4 бойца)",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2023,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "81% (Очень положительные)",
+ratingScore: 81,
+appId: 2524440,
+parentId: 1778820,
+publisher: "Bandai Namco",
+desc: "Первая глава сюжетного режима и локальные бои за Дзина, Кадзую, Пола и Нину."
+},
+{
+title: "Street Fighter™ 6 Demo",
+type: "demo",
+size: "~16 ГБ",
+sizeGb: 16,
+genre: "Файтинг",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Одиночная + PvP на 1 экране",
+modeScore: 2,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "Безлимитные бои + World Tour",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2023,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "86% (Очень положительные)",
+ratingScore: 86,
+appId: 2154900,
+parentId: 1364780,
+publisher: "Capcom",
+desc: "Создание собственного бойца, начало режима World Tour и поединки за Люка и Рю."
+},
+{
+title: "Ghostrunner Demo",
+type: "demo",
+size: "~10 ГБ",
+sizeGb: 10,
+genre: "Киберпанк-экшен / Паркур",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "20–30 минут",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2020,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "92% (Очень положительные)",
+ratingScore: 92,
+appId: 1249200,
+parentId: 1139900,
+publisher: "505 Games",
+desc: "Динамичный киберпанк-экшен от первого лица с паркуром и боями на катанах."
+},
+{
+title: "Forspoken Demo",
+type: "demo",
+size: "~31 ГБ",
+sizeGb: 31,
+genre: "Экшен-RPG",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Мощный игровой ПК",
+pcScore: 0,
+duration: "45–60 минут",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2023,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "63% (Смешанные)",
+ratingScore: 63,
+appId: 2180150,
+parentId: 1680880,
+publisher: "Square Enix",
+desc: "Ознакомительный фрагмент фэнтезийного экшена с магическим паркуром в мире Атии."
+},
+{
+title: "Shadow of the Tomb Raider Demo",
+type: "demo",
+size: "~13 ГБ",
+sizeGb: 13,
+genre: "Приключения / Экшен",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "40–50 минут",
+durationScore: 1,
+rfInstall: "В 1 клик через Steam",
+rfScore: 2,
+year: 2018,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "86% (Очень положительные)",
+ratingScore: 86,
+appId: 959130,
+parentId: 750920,
+publisher: "Crystal Dynamics",
+desc: "Начальная глава приключений Лары Крофт в Мексике с гробницами и стелсом."
+},
+// БЕСПЛАТНЫЕ ПОЛНЫЕ ИГРЫ (F2P)
+{
+title: "The Sims™ 4",
+type: "f2p",
+size: "~26 ГБ",
+sizeGb: 26,
+genre: "Симулятор жизни",
+ruLang: "Интерфейс и текст",
+ruScore: 1,
+mode: "Одиночная игра",
+modeScore: 1,
+pcReq: "Подойдёт для слабого ПК",
+pcScore: 2,
+duration: "Бесконечная (песочница)",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2014,
+gamepad: "Только клавиатура и мышь",
+gamepadScore: 0,
+rating: "87% (Очень положительные)",
+ratingScore: 87,
+appId: 1222670,
+parentId: 1222670,
+publisher: "Electronic Arts",
+desc: "Базовая версия популярного симулятора жизни. Полностью бесплатна для установки."
+},
+{
+title: "Apex Legends™",
+type: "f2p",
+size: "~75 ГБ",
+sizeGb: 75,
+genre: "Королевская битва / Шутер",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Онлайн-мультиплеер (PvP)",
+modeScore: 2,
+pcReq: "Средний / Игровой ПК",
+pcScore: 1,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2019,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "67% (Смешанные)",
+ratingScore: 67,
+appId: 1172470,
+parentId: 1172470,
+publisher: "Electronic Arts",
+desc: "Командная королевская битва от Respawn Entertainment с уникальными легендами."
+},
+{
+title: "Marvel Rivals",
+type: "f2p",
+size: "~70 ГБ",
+sizeGb: 70,
+genre: "Командный PvP-шутер",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Онлайн-мультиплеер 6v6",
+modeScore: 2,
+pcReq: "Игровой ПК",
+pcScore: 0,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2024,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "80% (Очень положительные)",
+ratingScore: 80,
+appId: 2767030,
+parentId: 2767030,
+publisher: "NetEase Games",
+desc: "Командный PvP-шутер 6 на 6 во вселенной Marvel с разрушаемым окружением."
+},
+{
+title: "Overwatch® 2",
+type: "f2p",
+size: "~50 ГБ",
+sizeGb: 50,
+genre: "Геройский шутер",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Онлайн-мультиплеер 5v5",
+modeScore: 2,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2023,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "22% (В основном отрицательные)",
+ratingScore: 22,
+appId: 2357570,
+parentId: 2357570,
+publisher: "Blizzard Entertainment",
+desc: "Бесплатный командный геройский шутер с десятками персонажей и рейтинговыми матчами."
+},
+{
+title: "Fall Guys",
+type: "f2p",
+size: "~7 ГБ",
+sizeGb: 7,
+genre: "Аркада / Королевская битва",
+ruLang: "Интерфейс",
+ruScore: 1,
+mode: "Онлайн-мультиплеер",
+modeScore: 2,
+pcReq: "Подойдёт для слабого ПК",
+pcScore: 2,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2020,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "81% (Очень положительные)",
+ratingScore: 81,
+appId: 1097150,
+parentId: 1097150,
+publisher: "Mediatonic",
+desc: "Весёлая многопользовательская аркада с полосой препятствий на выбывание."
+},
+{
+title: "PUBG: BATTLEGROUNDS",
+type: "f2p",
+size: "~40 ГБ",
+sizeGb: 40,
+genre: "Королевская битва",
+ruLang: "Интерфейс",
+ruScore: 1,
+mode: "Онлайн-мультиплеер",
+modeScore: 2,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2017,
+gamepad: "Частичная поддержка",
+gamepadScore: 0,
+rating: "59% (Смешанные)",
+ratingScore: 59,
+appId: 578080,
+parentId: 578080,
+publisher: "KRAFTON",
+desc: "Классическая королевская битва на 100 игроков с реалистичной баллистикой."
+},
+{
+title: "Halo Infinite (Мультиплеер)",
+type: "f2p",
+size: "~50 ГБ",
+sizeGb: 50,
+genre: "Арена-шутер от 1-го лица",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Онлайн-мультиплеер",
+modeScore: 2,
+pcReq: "Средний / Игровой ПК",
+pcScore: 1,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2021,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "70% (В основном положительные)",
+ratingScore: 70,
+appId: 1240440,
+parentId: 1240440,
+publisher: "Xbox Game Studios",
+desc: "Бесплатный сетевой режим футуристического шутера про Мастера Чифа."
+},
+{
+title: "Destiny 2",
+type: "f2p",
+size: "~110 ГБ",
+sizeGb: 110,
+genre: "MMO-шутер",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Кооператив + Онлайн PvP",
+modeScore: 2,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "100+ часов (рейды и сюжет)",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2019,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "79% (В основном положительные)",
+ratingScore: 79,
+appId: 1085660,
+parentId: 1085660,
+publisher: "Bungie",
+desc: "Научно-фантастический онлайн-шутер от первого лица с кооперативными рейдами."
+},
+{
+title: "eFootball™",
+type: "f2p",
+size: "~50 ГБ",
+sizeGb: 50,
+genre: "Футбольный симулятор",
+ruLang: "Интерфейс",
+ruScore: 1,
+mode: "Одиночная + Онлайн матчи",
+modeScore: 2,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "Бесконечные матчи",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2021,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "54% (Смешанные)",
+ratingScore: 54,
+appId: 1665460,
+parentId: 1665460,
+publisher: "KONAMI",
+desc: "Бесплатный футбольный симулятор (бывший PES) с онлайн-лигами и реальными клубами."
+},
+{
+title: "Brawlhalla",
+type: "f2p",
+size: "~1.5 ГБ",
+sizeGb: 1.5,
+genre: "2D-файтинг",
+ruLang: "Интерфейс",
+ruScore: 1,
+mode: "Онлайн + Кооператив до 8 чел.",
+modeScore: 2,
+pcReq: "Любой слабый ПК / ноутбук",
+pcScore: 2,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2017,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "83% (Очень положительные)",
+ratingScore: 83,
+appId: 291550,
+parentId: 291550,
+publisher: "Ubisoft",
+desc: "Динамичный 2D-файтинг на платформах до 8 игроков по сети или на одном экране."
+},
+{
+title: "LOST ARK",
+type: "f2p",
+size: "~85 ГБ",
+sizeGb: 85,
+genre: "Изометрическая MMORPG",
+ruLang: "Английский (в Steam-версии)",
+ruScore: 0,
+mode: "Онлайн MMORPG",
+modeScore: 2,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "150+ часов",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2022,
+gamepad: "Частичная поддержка",
+gamepadScore: 0,
+rating: "71% (В основном положительные)",
+ratingScore: 71,
+appId: 1599340,
+parentId: 1599340,
+publisher: "Amazon Games",
+desc: "Масштабная изометрическая MMORPG с зрелищной боевой системой и морскими путешествиями."
+},
+{
+title: "MultiVersus",
+type: "f2p",
+size: "~15 ГБ",
+sizeGb: 15,
+genre: "Платформенный файтинг",
+ruLang: "Субтитры и интерфейс",
+ruScore: 1,
+mode: "Онлайн + Кооператив 2v2",
+modeScore: 2,
+pcReq: "Подойдёт для слабого ПК",
+pcScore: 2,
+duration: "Бесконечные бои",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2024,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "59% (Смешанные)",
+ratingScore: 59,
+appId: 1818750,
+parentId: 1818750,
+publisher: "Warner Bros. Games",
+desc: "Платформенный файтинг-кроссовер с персонажами вселенных DC, Looney Tunes и других."
+},
+{
+title: "THE FINALS",
+type: "f2p",
+size: "~35 ГБ",
+sizeGb: 35,
+genre: "Командный шутер",
+ruLang: "Интерфейс",
+ruScore: 1,
+mode: "Онлайн-мультиплеер 3v3v3",
+modeScore: 2,
+pcReq: "Игровой ПК",
+pcScore: 0,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2023,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "77% (В основном положительные)",
+ratingScore: 77,
+appId: 2073850,
+parentId: 2073850,
+publisher: "Embark Studios",
+desc: "Динамичный командный шутер с тотальной разрушаемостью арен."
+},
+{
+title: "World of Tanks Blitz",
+type: "f2p",
+size: "~5 ГБ",
+sizeGb: 5,
+genre: "Танковый онлайн-экшен",
+ruLang: "Полная (озвучка + текст)",
+ruScore: 2,
+mode: "Онлайн-мультиплеер 7v7",
+modeScore: 2,
+pcReq: "Любой слабый ПК / ноутбук",
+pcScore: 2,
+duration: "Бесконечный онлайн",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2016,
+gamepad: "Только клавиатура и мышь",
+gamepadScore: 0,
+rating: "81% (Очень положительные)",
+ratingScore: 81,
+appId: 444200,
+parentId: 444200,
+publisher: "Wargaming Group Limited",
+desc: "Кроссплатформенный танковый онлайн-экшен в формате боёв 7 на 7."
+},
+{
+title: "Skate.",
+type: "f2p",
+size: "~25 ГБ",
+sizeGb: 25,
+genre: "Симулятор скейтбординга",
+ruLang: "Интерфейс",
+ruScore: 1,
+mode: "Онлайн-песочница",
+modeScore: 2,
+pcReq: "Средний ПК",
+pcScore: 1,
+duration: "Бесконечное катание",
+durationScore: 2,
+rfInstall: "Через SteamDB (нужна подписка)",
+rfScore: 1,
+year: 2025,
+gamepad: "Полная поддержка",
+gamepadScore: 1,
+rating: "74% (В основном положительные)",
+ratingScore: 74,
+appId: 3354750,
+parentId: 3354750,
+publisher: "Electronic Arts",
+desc: "Бесплатный симулятор скейтбординга в открытом городе Сан-Ванстердам."
+}
+];
+let currentFilter = "all";
+let searchQuery = "";
+let compareList = [];
+function installCustomAppId() {
+const val = document.getElementById("custom-appid-input").value.trim();
+if (!val || isNaN(val)) {
+alert("Введи числовой App ID!");
+return;
+}
+window.location.href = steam://install/${val};
+}
+function openCustomSteamDB() {
+const val = document.getElementById("custom-appid-input").value.trim();
+if (!val || isNaN(val)) {
+alert("Введи числовой App ID!");
+return;
+}
+window.open(https://steamdb.info{val}/, "_blank");
+}
+function toggleCompare(appId) {
+const idx = compareList.indexOf(appId);
+if (idx !== -1) {
+compareList.splice(idx, 1);
+} else {
+if (compareList.length >= 4) {
+alert("Можно сравнивать максимум 4 игры одновременно.");
+return;
+}
+compareList.push(appId);
+}
+updateCompareDock();
+renderGames();
+}
+function clearCompare() {
+compareList = [];
+updateCompareDock();
+renderGames();
+}
+function updateCompareDock() {
+const dock = document.getElementById("compare-dock");
+const chipsWrap = document.getElementById("compare-chips");
+const openBtn = document.getElementById("btn-open-compare");
+if (compareList.length === 0) {
+dock.classList.remove("visible");
+return;
+}
+dock.classList.add("visible");
+openBtn.disabled = compareList.length < 2;
+openBtn.textContent = compareList.length < 2
+? "Выбери ещё 1 игру"
+: Сравнить (${compareList.length});
+chipsWrap.innerHTML = compareList.map(id => {
+const g = games.find(item => item.appId === id);
+if (!g) return "";
+return <span class="compare-chip"> ${g.title} <button type="button" onclick="toggleCompare(${id})" title="Убрать">×</button> </span>;
+}).join("");
+}
+function calculateCompareScores(selectedGames) {
+const minSize = Math.min(...selectedGames.map(g => g.sizeGb));
+const maxYear = Math.max(...selectedGames.map(g => g.year));
+const maxRating = Math.max(...selectedGames.map(g => g.ratingScore));
+return selectedGames.map(g => {
+let points = 0;
+if (g.sizeGb === minSize) points += 1;
+if (g.type === "f2p") points += 1;
+points += g.ruScore;
+points += g.modeScore;
+points += g.pcScore;
+points += g.durationScore;
+points += g.rfScore;
+if (g.year === maxYear) points += 1;
+points += g.gamepadScore;
+if (g.ratingScore === maxRating) points += 1;
+return points;
+});
+}
+function openCompareModal() {
+if (compareList.length < 2) return;
+const selectedGames = compareList.map(id => games.find(g => g.appId === id)).filter(Boolean);
+const scores = calculateCompareScores(selectedGames);
+const maxScore = Math.max(...scores);
+const winners = selectedGames.filter((_, idx) => scores[idx] === maxScore);
+const scoreboardWrap = document.getElementById("scoreboard-container");
+const scoreString = scores.join(" : ");
+const namesLine = selectedGames.map((g, i) => ${g.title} (${scores[i]} балл.)).join("  vs  ");
+let verdictText = "";
+if (winners.length === 1) {
+verdictText = 🏆 Победитель сравнения: ${winners[0].title}!;
+} else {
+verdictText = 🤝 Ничья между: ${winners.map(w => w.title).join(" и ")}!;
+}
+scoreboardWrap.innerHTML = <div class="scoreboard-banner"> <div class="scoreboard-title">${verdictText}</div> <div class="scoreboard-score">Счёт: ${scoreString}</div> <div class="scoreboard-sub">${namesLine}</div> </div>;
+const wrap = document.getElementById("compare-table-wrap");
+const headerCols = selectedGames.map((g, idx) => {
+const img = https://steamstatic.com{g.parentId}/header.jpg;
+const isWinner = scores[idx] === maxScore;
+return `
+${isWinner ? '🏆 Лидер' : ''}
+`;
+}).join("");
+// Функция строки с подсветкой победителя (белым) и проигравшего (серым)
+const makeRow = (label, getter, metricFn = null) => {
+let cellClasses = selectedGames.map(() => "factor-tie");
+if (metricFn) {
+const vals = selectedGames.map(metricFn);
+const bestVal = Math.max(...vals);
+const worstVal = Math.min(...vals);
+// Подсвечиваем белым/серым только если есть разница между играми
+if (bestVal !== worstVal) {
+cellClasses = vals.map(v => (v === bestVal ? "factor-win" : "factor-lose"));
+}
+}
+return `
+${label}
+${selectedGames.map((g, idx) => {
+const isWinnerCol = scores[idx] === maxScore;
+return `
+`;
+}).join("")}
+`;
+};
+wrap.innerHTML = `
+${headerCols}
+\(makeRow("Веснадиске",g=>g.size,g=>-g.sizeGb)\){makeRow("📦 Формат версии", g => g.type === "demo" ? "Демоверсия" : "Бесплатная (F2P)", g => g.type === "f2p" ? 1 : 0)}
+\(makeRow("Русскийязык",g=>g.ruLang,g=>g.ruScore)\){makeRow("👥 Режим игры", g => g.mode, g => g.modeScore)}
+\(makeRow("ТребованиякПК",g=>g.pcReq,g=>g.pcScore)\){makeRow("⏱️ Длительность", g => g.duration, g => g.durationScore)}
+\(makeRow("ЗапусквРФ",g=>g.rfInstall,g=>g.rfScore)\){makeRow("📅 Год выхода", g => g.year, g => g.year)}
+\(makeRow("Геймпад",g=>g.gamepad,g=>g.gamepadScore)\){makeRow("⭐ Рейтинг Steam", g => g.rating, g => g.ratingScore)}
+\(makeRow("Жанр",g=>g.genre)\){makeRow("🏢 Издатель", g => g.publisher)}
+{makeRow("🔢 App ID", g => `<code>{g.appId})} ${makeRow("⬇️ Установка", g => Установить`)}
 
-    .score-pill {
-      display: inline-block;
-      background: #2a475e;
-      color: #66c0f4;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 10px;
-      font-size: 12px;
-      margin-top: 4px;
-    }
+Игра
 
-    .compare-game-img {
-      width: 100%;
-      max-width: 200px;
-      border-radius: 3px;
-      margin-bottom: 8px;
-      display: block;
-    }
+Таблица 1Экспортировать в Таблицы
+`;
+document.getElementById("compare-modal").classList.add("open");
+}
+function closeCompareModal() {
+document.getElementById("compare-modal").classList.remove("open");
+}
+function updateCounters() {
+const demoCount = games.filter(g => g.type === "demo").length;
+const f2pCount = games.filter(g => g.type === "f2p").length;
+document.getElementById("btn-all").textContent = Все (${games.length});
+document.getElementById("btn-demo").textContent = Демоверсии (${demoCount});
+document.getElementById("btn-f2p").textContent = Бесплатные игры (${f2pCount});
+}
+function handleSearch(val) {
+searchQuery = val.trim().toLowerCase();
+renderGames();
+}
+function renderGames() {
+const container = document.getElementById("games-container");
+container.innerHTML = "";
+const filtered = games.filter(g => {
+const matchesType = currentFilter === "all" || g.type === currentFilter;
+const matchesSearch = !searchQuery ||
+g.title.toLowerCase().includes(searchQuery) ||
+g.publisher.toLowerCase().includes(searchQuery) ||
+g.genre.toLowerCase().includes(searchQuery) ||
+String(g.appId).includes(searchQuery);
+return matchesType && matchesSearch;
+});
+if (filtered.length === 0) {
+container.innerHTML = <div class="empty-state">По запросу «${searchQuery}» ничего не найдено.</div>;
+return;
+}
+filtered.forEach(game => {
+const headerImg = https://steamstatic.com{game.parentId}/header.jpg;
+const typeLabel = game.type === "demo" ? "ДЕМО" : "FREE TO PLAY";
+const typeClass = game.type === "demo" ? "demo" : "";
+const isCompared = compareList.includes(game.appId);
+container.innerHTML += `
 
-    .compare-game-name {
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-    }
 
-    .iframe-box {
-      display: none;
-      background: #171a21;
-      border-radius: 4px;
-      padding: 10px;
-      overflow-x: auto;
-      border: 1px solid #2a475e;
-    }
 
-    .iframe-box iframe {
-      display: block;
-      margin: 0 auto;
-    }
 
-    body.official-mode .game-card-wrapper {
-      display: none;
-    }
+💾 ${game.size}
 
-    body.official-mode .iframe-box {
-      display: block;
-    }
 
-    @media (max-width: 620px) {
-      .steam-widget {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .cover-wrap {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 460 / 215;
-      }
-    }
-  </style>
-</head>
-<body>
 
-  <div class="container">
-    <header>
-      <div class="title-row">
-        <svg class="ru-flag" viewBox="0 0 9 6" xmlns="http://w3.org" aria-label="Флаг России">
-          <rect width="9" height="2" y="0" fill="#ffffff"/>
-          <rect width="9" height="2" y="2" fill="#0039a6"/>
-          <rect width="9" height="2" y="4" fill="#d52b1e"/>
-        </svg>
-        <h1>Steam: Демки и F2P-игры, недоступные в РФ</h1>
-      </div>
-      <p class="subtitle">Прямой запуск загрузки через клиент Steam по протоколу steam://install/</p>
+${game.title}
+){typeLabel}
+${game.publisher}
+${game.desc}
+App ID: ${game.appId}
 
-      <div class="warning-box">
-        ⚠️ <strong>Важное предупреждение:</strong> при нажатии «Установить в Steam» некоторые бесплатные игры (Free-to-Play) на российском аккаунте могут выдать ошибку <strong>«Произошла ошибка при обновлении (Нет лицензии)»</strong>, потому что на аккаунт не добавлена бесплатная подписка. Демоверсии обычно качаются сразу, а для проблемных F2P-игр откройте страницу по кнопке <strong>SteamDB</strong> и нажмите <em>Install</em> в правом верхнем углу.
-      </div>
 
-      <div class="custom-appid-bar">
-        <input type="text" class="custom-appid-input" id="custom-appid-input" placeholder="Введи любой App ID, чтобы открыть его в Steam...">
-        <button class="btn-steamdb" onclick="openCustomSteamDB()">Открыть в SteamDB</button>
-        <button class="btn-install" onclick="installCustomAppId()">Установить в Steam</button>
-      </div>
+${isCompared ? '✓ В сравнении' : '⚖️ Сравнить'}
 
-      <div class="search-bar">
-        <input type="text" class="search-input" id="search-input" placeholder="Поиск по названию, издателю, жанру или App ID..." oninput="handleSearch(this.value)">
-      </div>
+SteamDB
+Установить в Steam
 
-      <div class="controls-bar">
-        <div class="mode-switch">
-          <button class="filter-btn active" id="btn-all" onclick="setFilter('all', this)">Все</button>
-          <button class="filter-btn" id="btn-demo" onclick="setFilter('demo', this)">Демоверсии</button>
-          <button class="filter-btn" id="btn-f2p" onclick="setFilter('f2p', this)">Бесплатные игры</button>
-        </div>
 
-        <div class="mode-switch">
-          <button class="mode-btn active" onclick="setMode('custom', this)">Карточки</button>
-          <button class="mode-btn" onclick="setMode('official', this)">Официальные &lt;iframe&gt;</button>
-        </div>
-      </div>
-    </header>
 
-    <div class="cards-list" id="games-container"></div>
-  </div>
 
-  <div class="compare-dock" id="compare-dock">
-    <div class="compare-dock-inner">
-      <div class="compare-dock-chips" id="compare-chips"></div>
-      <div class="compare-dock-btns">
-        <button class="btn-clear-compare" onclick="clearCompare()">Очистить</button>
-        <button class="btn-open-compare" id="btn-open-compare" onclick="openCompareModal()" disabled>Сравнить</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="compare-modal">
-    <div class="compare-modal">
-      <div class="compare-modal-header">
-        <h2>⚖️ Сравнение выбранных игр</h2>
-        <button class="btn-close-modal" onclick="closeCompareModal()">✕ Закрыть</button>
-      </div>
-      <div id="scoreboard-container"></div>
-      <div class="compare-table-wrap" id="compare-table-wrap"></div>
-    </div>
-  </div>
-
-  <script>
-    const games = [
-      {
-        title: "Atomic Heart Demo",
-        type: "demo",
-        size: "~22 ГБ",
-        sizeGb: 22,
-        genre: "Шутер от 1-го лица / RPG",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 2407990,
-        parentId: 668580,
-        publisher: "Focus Entertainment / Mundfish",
-        desc: "Вступительная часть шутера в альтернативном СССР с полной русской озвучкой и субтитрами."
-      },
-      {
-        title: "Mafia II - Demo (Classic)",
-        type: "demo",
-        size: "~1.2 ГБ",
-        sizeGb: 1.2,
-        genre: "Экшен от 3-го лица",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 50280,
-        parentId: 50130,
-        publisher: "2K Games",
-        desc: "Классическая демоверсия с миссией «Бензопила» в Эмпайр-Бэй с полной русской локализацией."
-      },
-      {
-        title: "Mafia III Demo",
-        type: "demo",
-        size: "~24 ГБ",
-        sizeGb: 24,
-        genre: "Экшен от 3-го лица",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 600160,
-        parentId: 360430,
-        publisher: "2K",
-        desc: "Первый акт криминального боевика в Нью-Бордо с ограблением федерального резерва."
-      },
-      {
-        title: "DOOM (2016) Demo",
-        type: "demo",
-        size: "~8 ГБ",
-        sizeGb: 8,
-        genre: "Шутер от 1-го лица",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 479030,
-        parentId: 379720,
-        publisher: "Bethesda Softworks",
-        desc: "Первый уровень одиночной кампании культового шутера от id Software на русском языке."
-      },
-      {
-        title: "HITMAN World of Assassination Free Demo",
-        type: "demo",
-        size: "~12 ГБ",
-        sizeGb: 12,
-        genre: "Стелс-экшен",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 1847520,
-        parentId: 1659040,
-        publisher: "IO Interactive",
-        desc: "Бесплатный стартовый пакет: тренировочный полигон МКА и первые миссии за Агента 47."
-      },
-      {
-        title: "Resident Evil 4 Chainsaw Demo",
-        type: "demo",
-        size: "~11 ГБ",
-        sizeGb: 11,
-        genre: "Survival Horror",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 2231770,
-        parentId: 2050650,
-        publisher: "Capcom",
-        desc: "Вступительная глава ремейка Resident Evil 4 с обороной деревни без ограничения по времени."
-      },
-      {
-        title: "Resident Evil Village Gameplay Demo",
-        type: "demo",
-        size: "~10 ГБ",
-        sizeGb: 10,
-        genre: "Survival Horror",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 1541780,
-        parentId: 1196590,
-        publisher: "Capcom",
-        desc: "Ознакомительный фрагмент с исследованием деревни и замка Димитреску."
-      },
-      {
-        title: "Resident Evil 2 \"1-Shot\" Demo",
-        type: "demo",
-        size: "~8 ГБ",
-        sizeGb: 8,
-        genre: "Survival Horror",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 920570,
-        parentId: 883710,
-        publisher: "Capcom",
-        desc: "Демоверсия ремейка Resident Evil 2 в полицейском участке Раккун-Сити за Леона Кеннеди."
-      },
-      {
-        title: "TEKKEN 8 - DEMO",
-        type: "demo",
-        size: "~28 ГБ",
-        sizeGb: 28,
-        genre: "Файтинг",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 2524440,
-        parentId: 1778820,
-        publisher: "Bandai Namco",
-        desc: "Первая глава сюжетного режима и локальные бои за Дзина, Кадзую, Пола и Нину."
-      },
-      {
-        title: "Street Fighter™ 6 Demo",
-        type: "demo",
-        size: "~16 ГБ",
-        sizeGb: 16,
-        genre: "Файтинг",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 2154900,
-        parentId: 1364780,
-        publisher: "Capcom",
-        desc: "Создание собственного бойца, начало режима World Tour и поединки за Люка и Рю."
-      },
-      {
-        title: "Ghostrunner Demo",
-        type: "demo",
-        size: "~10 ГБ",
-        sizeGb: 10,
-        genre: "Киберпанк-экшен / Паркур",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 1249200,
-        parentId: 1139900,
-        publisher: "505 Games",
-        desc: "Динамичный киберпанк-экшен от первого лица с паркуром и боями на катанах."
-      },
-      {
-        title: "Forspoken Demo",
-        type: "demo",
-        size: "~31 ГБ",
-        sizeGb: 31,
-        genre: "Экшен-RPG",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 2180150,
-        parentId: 1680880,
-        publisher: "Square Enix",
-        desc: "Ознакомительный фрагмент фэнтезийного экшена с магическим паркуром в мире Атии."
-      },
-      {
-        title: "Shadow of the Tomb Raider Demo",
-        type: "demo",
-        size: "~13 ГБ",
-        sizeGb: 13,
-        genre: "Приключения / Экшен",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 959130,
-        parentId: 750920,
-        publisher: "Crystal Dynamics",
-        desc: "Начальная глава приключений Лары Крофт в Мексике с гробницами и стелсом."
-      },
-      {
-        title: "The Sims™ 4",
-        type: "f2p",
-        size: "~26 ГБ",
-        sizeGb: 26,
-        genre: "Симулятор жизни",
-        ruLang: "Интерфейс и текст",
-        ruScore: 1,
-        appId: 1222670,
-        parentId: 1222670,
-        publisher: "Electronic Arts",
-        desc: "Базовая версия популярного симулятора жизни. Полностью бесплатна для установки."
-      },
-      {
-        title: "Apex Legends™",
-        type: "f2p",
-        size: "~75 ГБ",
-        sizeGb: 75,
-        genre: "Королевская битва / Шутер",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 1172470,
-        parentId: 1172470,
-        publisher: "Electronic Arts",
-        desc: "Командная королевская битва от Respawn Entertainment с уникальными легендами."
-      },
-      {
-        title: "Marvel Rivals",
-        type: "f2p",
-        size: "~70 ГБ",
-        sizeGb: 70,
-        genre: "Командный PvP-шутер",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 2767030,
-        parentId: 2767030,
-        publisher: "NetEase Games",
-        desc: "Командный PvP-шутер 6 на 6 во вселенной Marvel с разрушаемым окружением."
-      },
-      {
-        title: "Overwatch® 2",
-        type: "f2p",
-        size: "~50 ГБ",
-        sizeGb: 50,
-        genre: "Геройский шутер",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 2357570,
-        parentId: 2357570,
-        publisher: "Blizzard Entertainment",
-        desc: "Бесплатный командный геройский шутер с десятками персонажей и рейтинговыми матчами."
-      },
-      {
-        title: "Fall Guys",
-        type: "f2p",
-        size: "~7 ГБ",
-        sizeGb: 7,
-        genre: "Аркада / Королевская битва",
-        ruLang: "Интерфейс",
-        ruScore: 1,
-        appId: 1097150,
-        parentId: 1097150,
-        publisher: "Mediatonic",
-        desc: "Весёлая многопользовательская аркада с полосой препятствий на выбывание."
-      },
-      {
-        title: "PUBG: BATTLEGROUNDS",
-        type: "f2p",
-        size: "~40 ГБ",
-        sizeGb: 40,
-        genre: "Королевская битва",
-        ruLang: "Интерфейс",
-        ruScore: 1,
-        appId: 578080,
-        parentId: 578080,
-        publisher: "KRAFTON",
-        desc: "Классическая королевская битва на 100 игроков с реалистичной баллистикой."
-      },
-      {
-        title: "Halo Infinite (Мультиплеер)",
-        type: "f2p",
-        size: "~50 ГБ",
-        sizeGb: 50,
-        genre: "Арена-шутер от 1-го лица",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 1240440,
-        parentId: 1240440,
-        publisher: "Xbox Game Studios",
-        desc: "Бесплатный сетевой режим футуристического шутера про Мастера Чифа."
-      },
-      {
-        title: "Destiny 2",
-        type: "f2p",
-        size: "~110 ГБ",
-        sizeGb: 110,
-        genre: "MMO-шутер",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 1085660,
-        parentId: 1085660,
-        publisher: "Bungie",
-        desc: "Научно-фантастический онлайн-шутер от первого лица с кооперативными рейдами."
-      },
-      {
-        title: "eFootball™",
-        type: "f2p",
-        size: "~50 ГБ",
-        sizeGb: 50,
-        genre: "Футбольный симулятор",
-        ruLang: "Интерфейс",
-        ruScore: 1,
-        appId: 1665460,
-        parentId: 1665460,
-        publisher: "KONAMI",
-        desc: "Бесплатный футбольный симулятор (бывший PES) с онлайн-лигами и реальными клубами."
-      },
-      {
-        title: "Brawlhalla",
-        type: "f2p",
-        size: "~1.5 ГБ",
-        sizeGb: 1.5,
-        genre: "2D-файтинг",
-        ruLang: "Интерфейс",
-        ruScore: 1,
-        appId: 291550,
-        parentId: 291550,
-        publisher: "Ubisoft",
-        desc: "Динамичный 2D-файтинг на платформах до 8 игроков по сети или на одном экране."
-      },
-      {
-        title: "LOST ARK",
-        type: "f2p",
-        size: "~85 ГБ",
-        sizeGb: 85,
-        genre: "Изометрическая MMORPG",
-        ruLang: "Английский (в Steam-версии)",
-        ruScore: 0,
-        appId: 1599340,
-        parentId: 1599340,
-        publisher: "Amazon Games",
-        desc: "Масштабная изометрическая MMORPG с зрелищной боевой системой и морскими путешествиями."
-      },
-      {
-        title: "MultiVersus",
-        type: "f2p",
-        size: "~15 ГБ",
-        sizeGb: 15,
-        genre: "Платформенный файтинг",
-        ruLang: "Субтитры и интерфейс",
-        ruScore: 1,
-        appId: 1818750,
-        parentId: 1818750,
-        publisher: "Warner Bros. Games",
-        desc: "Платформенный файтинг-кроссовер с персонажами вселенных DC, Looney Tunes и других."
-      },
-      {
-        title: "THE FINALS",
-        type: "f2p",
-        size: "~35 ГБ",
-        sizeGb: 35,
-        genre: "Командный шутер",
-        ruLang: "Интерфейс",
-        ruScore: 1,
-        appId: 2073850,
-        parentId: 2073850,
-        publisher: "Embark Studios",
-        desc: "Динамичный командный шутер с тотальной разрушаемостью арен."
-      },
-      {
-        title: "World of Tanks Blitz",
-        type: "f2p",
-        size: "~5 ГБ",
-        sizeGb: 5,
-        genre: "Танковый онлайн-экшен",
-        ruLang: "Полная (озвучка + текст)",
-        ruScore: 2,
-        appId: 444200,
-        parentId: 444200,
-        publisher: "Wargaming Group Limited",
-        desc: "Кроссплатформенный танковый онлайн-экшен в формате боёв 7 на 7."
-      },
-      {
-        title: "Skate.",
-        type: "f2p",
-        size: "~25 ГБ",
-        sizeGb: 25,
-        genre: "Симулятор скейтбординга",
-        ruLang: "Интерфейс",
-        ruScore: 1,
-        appId: 3354750,
-        parentId: 3354750,
-        publisher: "Electronic Arts",
-        desc: "Бесплатный симулятор скейтбординга в открытом городе Сан-Ванстердам."
-      }
-    ];
-
-    let currentFilter = "all";
-    let searchQuery = "";
-    let compareList = [];
-
-    function installCustomAppId() {
-      const val = document.getElementById("custom-appid-input").value.trim();
-      if (!val || isNaN(val)) {
-        alert("Введи числовой App ID!");
-        return;
-      }
-      window.location.href = `steam://install/${val}`;
-    }
-
-    function openCustomSteamDB() {
-      const val = document.getElementById("custom-appid-input").value.trim();
-      if (!val || isNaN(val)) {
-        alert("Введи числовой App ID!");
-        return;
-      }
-      window.open(`https://steamdb.info/app/${val}/`, "_blank");
-    }
-
-    function toggleCompare(appId) {
-      const idx = compareList.indexOf(appId);
-      if (idx !== -1) {
-        compareList.splice(idx, 1);
-      } else {
-        if (compareList.length >= 4) {
-          alert("Можно сравнивать максимум 4 игры одновременно.");
-          return;
-        }
-        compareList.push(appId);
-      }
-      updateCompareDock();
-      renderGames();
-    }
-
-    function clearCompare() {
-      compareList = [];
-      updateCompareDock();
-      renderGames();
-    }
-
-    function updateCompareDock() {
-      const dock = document.getElementById("compare-dock");
-      const chipsWrap = document.getElementById("compare-chips");
-      const openBtn = document.getElementById("btn-open-compare");
-      if (compareList.length === 0) {
-        dock.classList.remove("visible");
-        return;
-      }
-      dock.classList.add("visible");
-      openBtn.disabled = compareList.length < 2;
-      openBtn.textContent = compareList.length < 2
-        ? "Выбери ещё 1 игру"
-        : `Сравнить (${compareList.length})`;
-      chipsWrap.innerHTML = compareList.map(id => {
-        const g = games.find(item => item.appId === id);
-        if (!g) return "";
-        return `<span class="compare-chip"> ${g.title} <button type="button" onclick="toggleCompare(${id})" title="Убрать">×</button> </span>`;
-      }).join("");
-    }
-
-    function calculateCompareScores(selectedGames) {
-      const minSize = Math.min(...selectedGames.map(g => g.sizeGb));
-      return selectedGames.map(g => {
-        let points = 0;
-        if (g.sizeGb === minSize) points += 1;
-        if (g.type === "f2p") points += 1;
-        points += g.ruScore;
-        return points;
-      });
-    }
-
-    function openCompareModal() {
-      if (compareList.length < 2) return;
-      const selectedGames = compareList.map(id => games.find(g => g.appId === id)).filter(Boolean);
-      const scores = calculateCompareScores(selectedGames);
-      const maxScore = Math.max(...scores);
-      const winners = selectedGames.filter((_, idx) => scores[idx] === maxScore);
-
-      const scoreboardWrap = document.getElementById("scoreboard-container");
-      const scoreString = scores.join(" : ");
-      const namesLine = selectedGames.map((g, i) => `${g.title} (${scores[i]})`).join("  vs  ");
-      let verdictText = "";
-      if (winners.length === 1) {
-        verdictText = `🏆 Победитель сравнения: ${winners[0].title}!`;
-      } else {
-        verdictText = `🤝 Ничья между: ${winners.map(w => w.title).join(" и ")}!`;
-      }
-      scoreboardWrap.innerHTML = `<div class="scoreboard-banner"> <div class="scoreboard-title">${verdictText}</div> <div class="scoreboard-score">Счёт: ${scoreString}</div> <div class="scoreboard-sub">${namesLine} (очки за вес на диске, полную версию F2P и русскую озвучку)</div> </div>`;
-
-      const wrap = document.getElementById("compare-table-wrap");
-      const headerCols = selectedGames.map((g, idx) => {
-        const img = `https://steamstatic.com${g.parentId}/header.jpg`;
-        const isWinner = scores[idx] === maxScore;
-        return `
-          <td class="${isWinner ? 'winner-col' : ''}">
-            ${isWinner ? '<span class="winner-crown">🏆 Лидер</span>' : ''}
-            <img class="compare-game-img" src="${img}" alt="${g.title}">
-            <div class="compare-game-name">${g.title}</div>
-            <span class="score-pill">${scores[idx]} очк.</span>
-          </td>
-        `;
-      }).join("");
-
-      const makeRow = (label, getter) => `
-        <tr>
-          <th>${label}</th>
-          ${selectedGames.map((g, idx) => `<td class="${scores[idx] === maxScore ? 'winner-col' : ''}">${getter(g)}</td>`).join("")}
-        </tr>
-      `;
-
-      wrap.innerHTML = `
-        <table class="compare-table">
-          <tbody>
-            <tr>
-              <th>Игра</th>
-              ${headerCols}
-            </tr>
-            ${makeRow("💾 Вес на диске", g => `<strong>${g.size}</strong>`)}
-            ${makeRow("Тип", g => g.type === "demo" ? "Демоверсия" : "Бесплатная (F2P)")}
-            ${makeRow("Жанр", g => g.genre)}
-            ${makeRow("Издатель", g => g.publisher)}
-            ${makeRow("Русский язык", g => g.ruLang)}
-            ${makeRow("App ID", g => `<code>${g.appId}</code>`)}
-            ${makeRow("Описание", g => g.desc)}
-            ${makeRow("Установка", g => `<a href="steam://install/${g.appId}" class="btn-install">Установить</a>`)}
-          </tbody>
-        </table>
-      `;
-      document.getElementById("compare-modal").classList.add("open");
-    }
-
-    function closeCompareModal() {
-      document.getElementById("compare-modal").classList.remove("open");
-    }
-
-    function updateCounters() {
-      const demoCount = games.filter(g => g.type === "demo").length;
-      const f2pCount = games.filter(g => g.type === "f2p").length;
-      document.getElementById("btn-all").textContent = `Все (${games.length})`;
-      document.getElementById("btn-demo").textContent = `Демоверсии (${demoCount})`;
-      document.getElementById("btn-f2p").textContent = `Бесплатные игры (${f2pCount})`;
-    }
-
-    function handleSearch(val) {
-      searchQuery = val.trim().toLowerCase();
-      renderGames();
-    }
-
-    function renderGames() {
-      const container = document.getElementById("games-container");
-      container.innerHTML = "";
-      const filtered = games.filter(g => {
-        const matchesType = currentFilter === "all" || g.type === currentFilter;
-        const matchesSearch = !searchQuery ||
-          g.title.toLowerCase().includes(searchQuery) ||
-          g.publisher.toLowerCase().includes(searchQuery) ||
-          g.genre.toLowerCase().includes(searchQuery) ||
-          String(g.appId).includes(searchQuery);
-        return matchesType && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">По запросу «${searchQuery}» ничего не найдено.</div>`;
-        return;
-      }
-
-      filtered.forEach(game => {
-        const headerImg = `https://steamstatic.com${game.parentId}/header.jpg`;
-        const typeLabel = game.type === "demo" ? "ДЕМО" : "FREE TO PLAY";
-        const typeClass = game.type === "demo" ? "demo" : "";
-        const isCompared = compareList.includes(game.appId);
-
-        container.innerHTML += `
-          <div class="game-card-wrapper ${isCompared ? 'in-compare' : ''}">
-            <div class="steam-widget">
-              <div class="cover-wrap">
-                <img src="${headerImg}" alt="${game.title}">
-                <span class="size-badge">💾 ${game.size}</span>
-              </div>
-              <div class="widget-info">
-                <div class="widget-title">
-                  ${game.title}
-                  <span class="badge-type ${typeClass}">${typeLabel}</span>
-                  <span class="badge">${game.publisher}</span>
-                </div>
-                <div class="widget-desc">${game.desc}</div>
-                <div class="widget-footer">
-                  <span class="appid-label">App ID: ${game.appId}</span>
-                  <div class="actions">
-                    <button class="btn-compare ${isCompared ? 'selected' : ''}" onclick="toggleCompare(${game.appId})">${isCompared ? '✓ В сравнении' : '⚖️ Сравнить'}</button>
-                    <a class="btn-steamdb" href="https://steamdb.info/app/${game.appId}/" target="_blank" rel="noopener">SteamDB</a>
-                    <a class="btn-install" href="steam://install/${game.appId}">Установить в Steam</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="iframe-box">
-            <iframe src="https://store.steampowered.com/widget/${game.appId}/" frameborder="0" width="646" height="190"></iframe>
-          </div>
-        `;
-      });
-    }
-
-    function setFilter(filter, btn) {
-      currentFilter = filter;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderGames();
-    }
-
-    function setMode(mode, btn) {
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.body.classList.toggle("official-mode", mode === "official");
-    }
-
-    updateCounters();
-    renderGames();
-  </script>
-</body>
-</html>
+`;
+});
+}
+function setFilter(filter, btn) {
+currentFilter = filter;
+document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+renderGames();
+}
+function setMode(mode, btn) {
+document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+document.body.classList.toggle("official-mode", mode === "official");
+}
+updateCounters();
+renderGames();
