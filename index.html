@@ -449,7 +449,7 @@
       background: #171a21;
       border: 1px solid #3c5d78;
       border-radius: 6px;
-      max-width: 900px;
+      max-width: 920px;
       width: 100%;
       max-height: 90vh;
       overflow: auto;
@@ -461,7 +461,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .compare-modal-header h2 {
@@ -477,6 +477,35 @@
       border-radius: 3px;
       font-size: 13px;
       cursor: pointer;
+    }
+
+    .scoreboard-banner {
+      background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
+      border: 1px solid #66c0f4;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .scoreboard-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #a4d007;
+      margin-bottom: 6px;
+    }
+
+    .scoreboard-score {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .scoreboard-sub {
+      font-size: 12px;
+      color: #acb2b8;
     }
 
     .compare-table-wrap {
@@ -507,6 +536,33 @@
       background: #141d26;
       color: #d6dee6;
       min-width: 180px;
+    }
+
+    .compare-table td.winner-col {
+      background: rgba(117, 176, 34, 0.12);
+      border-color: rgba(164, 208, 7, 0.45);
+    }
+
+    .winner-crown {
+      display: inline-block;
+      background: #75b022;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .score-pill {
+      display: inline-block;
+      background: #2a475e;
+      color: #66c0f4;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 4px;
     }
 
     .compare-game-img {
@@ -619,6 +675,7 @@
         <h2>⚖️ Сравнение выбранных игр</h2>
         <button class="btn-close-modal" onclick="closeCompareModal()">✕ Закрыть</button>
       </div>
+      <div id="scoreboard-container"></div>
       <div class="compare-table-wrap" id="compare-table-wrap"></div>
     </div>
   </div>
@@ -629,8 +686,10 @@
         title: "Atomic Heart Demo",
         type: "demo",
         size: "~22 ГБ",
+        sizeGb: 22,
         genre: "Шутер от 1-го лица / RPG",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 2407990,
         parentId: 668580,
         publisher: "Focus Entertainment / Mundfish",
@@ -640,8 +699,10 @@
         title: "Mafia II - Demo (Classic)",
         type: "demo",
         size: "~1.2 ГБ",
+        sizeGb: 1.2,
         genre: "Экшен от 3-го лица",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 50280,
         parentId: 50130,
         publisher: "2K Games",
@@ -651,8 +712,10 @@
         title: "Mafia III Demo",
         type: "demo",
         size: "~24 ГБ",
+        sizeGb: 24,
         genre: "Экшен от 3-го лица",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 600160,
         parentId: 360430,
         publisher: "2K",
@@ -662,8 +725,10 @@
         title: "DOOM (2016) Demo",
         type: "demo",
         size: "~8 ГБ",
+        sizeGb: 8,
         genre: "Шутер от 1-го лица",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 479030,
         parentId: 379720,
         publisher: "Bethesda Softworks",
@@ -673,8 +738,10 @@
         title: "HITMAN World of Assassination Free Demo",
         type: "demo",
         size: "~12 ГБ",
+        sizeGb: 12,
         genre: "Стелс-экшен",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 1847520,
         parentId: 1659040,
         publisher: "IO Interactive",
@@ -684,8 +751,10 @@
         title: "Resident Evil 4 Chainsaw Demo",
         type: "demo",
         size: "~11 ГБ",
+        sizeGb: 11,
         genre: "Survival Horror",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 2231770,
         parentId: 2050650,
         publisher: "Capcom",
@@ -695,8 +764,10 @@
         title: "Resident Evil Village Gameplay Demo",
         type: "demo",
         size: "~10 ГБ",
+        sizeGb: 10,
         genre: "Survival Horror",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 1541780,
         parentId: 1196590,
         publisher: "Capcom",
@@ -706,8 +777,10 @@
         title: "Resident Evil 2 \"1-Shot\" Demo",
         type: "demo",
         size: "~8 ГБ",
+        sizeGb: 8,
         genre: "Survival Horror",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 920570,
         parentId: 883710,
         publisher: "Capcom",
@@ -717,8 +790,10 @@
         title: "TEKKEN 8 - DEMO",
         type: "demo",
         size: "~28 ГБ",
+        sizeGb: 28,
         genre: "Файтинг",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 2524440,
         parentId: 1778820,
         publisher: "Bandai Namco",
@@ -728,8 +803,10 @@
         title: "Street Fighter™ 6 Demo",
         type: "demo",
         size: "~16 ГБ",
+        sizeGb: 16,
         genre: "Файтинг",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 2154900,
         parentId: 1364780,
         publisher: "Capcom",
@@ -739,8 +816,10 @@
         title: "Ghostrunner Demo",
         type: "demo",
         size: "~10 ГБ",
+        sizeGb: 10,
         genre: "Киберпанк-экшен / Паркур",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 1249200,
         parentId: 1139900,
         publisher: "505 Games",
@@ -750,8 +829,10 @@
         title: "Forspoken Demo",
         type: "demo",
         size: "~31 ГБ",
+        sizeGb: 31,
         genre: "Экшен-RPG",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 2180150,
         parentId: 1680880,
         publisher: "Square Enix",
@@ -761,8 +842,10 @@
         title: "Shadow of the Tomb Raider Demo",
         type: "demo",
         size: "~13 ГБ",
+        sizeGb: 13,
         genre: "Приключения / Экшен",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 959130,
         parentId: 750920,
         publisher: "Crystal Dynamics",
@@ -772,8 +855,10 @@
         title: "The Sims™ 4",
         type: "f2p",
         size: "~26 ГБ",
+        sizeGb: 26,
         genre: "Симулятор жизни",
         ruLang: "Интерфейс и текст",
+        ruScore: 1,
         appId: 1222670,
         parentId: 1222670,
         publisher: "Electronic Arts",
@@ -783,8 +868,10 @@
         title: "Apex Legends™",
         type: "f2p",
         size: "~75 ГБ",
+        sizeGb: 75,
         genre: "Королевская битва / Шутер",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 1172470,
         parentId: 1172470,
         publisher: "Electronic Arts",
@@ -794,8 +881,10 @@
         title: "Marvel Rivals",
         type: "f2p",
         size: "~70 ГБ",
+        sizeGb: 70,
         genre: "Командный PvP-шутер",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 2767030,
         parentId: 2767030,
         publisher: "NetEase Games",
@@ -805,8 +894,10 @@
         title: "Overwatch® 2",
         type: "f2p",
         size: "~50 ГБ",
+        sizeGb: 50,
         genre: "Геройский шутер",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 2357570,
         parentId: 2357570,
         publisher: "Blizzard Entertainment",
@@ -816,8 +907,10 @@
         title: "Fall Guys",
         type: "f2p",
         size: "~7 ГБ",
+        sizeGb: 7,
         genre: "Аркада / Королевская битва",
         ruLang: "Интерфейс",
+        ruScore: 1,
         appId: 1097150,
         parentId: 1097150,
         publisher: "Mediatonic",
@@ -827,8 +920,10 @@
         title: "PUBG: BATTLEGROUNDS",
         type: "f2p",
         size: "~40 ГБ",
+        sizeGb: 40,
         genre: "Королевская битва",
         ruLang: "Интерфейс",
+        ruScore: 1,
         appId: 578080,
         parentId: 578080,
         publisher: "KRAFTON",
@@ -838,8 +933,10 @@
         title: "Halo Infinite (Мультиплеер)",
         type: "f2p",
         size: "~50 ГБ",
+        sizeGb: 50,
         genre: "Арена-шутер от 1-го лица",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 1240440,
         parentId: 1240440,
         publisher: "Xbox Game Studios",
@@ -849,8 +946,10 @@
         title: "Destiny 2",
         type: "f2p",
         size: "~110 ГБ",
+        sizeGb: 110,
         genre: "MMO-шутер",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 1085660,
         parentId: 1085660,
         publisher: "Bungie",
@@ -860,8 +959,10 @@
         title: "eFootball™",
         type: "f2p",
         size: "~50 ГБ",
+        sizeGb: 50,
         genre: "Футбольный симулятор",
         ruLang: "Интерфейс",
+        ruScore: 1,
         appId: 1665460,
         parentId: 1665460,
         publisher: "KONAMI",
@@ -871,8 +972,10 @@
         title: "Brawlhalla",
         type: "f2p",
         size: "~1.5 ГБ",
+        sizeGb: 1.5,
         genre: "2D-файтинг",
         ruLang: "Интерфейс",
+        ruScore: 1,
         appId: 291550,
         parentId: 291550,
         publisher: "Ubisoft",
@@ -882,8 +985,10 @@
         title: "LOST ARK",
         type: "f2p",
         size: "~85 ГБ",
+        sizeGb: 85,
         genre: "Изометрическая MMORPG",
         ruLang: "Английский (в Steam-версии)",
+        ruScore: 0,
         appId: 1599340,
         parentId: 1599340,
         publisher: "Amazon Games",
@@ -893,8 +998,10 @@
         title: "MultiVersus",
         type: "f2p",
         size: "~15 ГБ",
+        sizeGb: 15,
         genre: "Платформенный файтинг",
         ruLang: "Субтитры и интерфейс",
+        ruScore: 1,
         appId: 1818750,
         parentId: 1818750,
         publisher: "Warner Bros. Games",
@@ -904,8 +1011,10 @@
         title: "THE FINALS",
         type: "f2p",
         size: "~35 ГБ",
+        sizeGb: 35,
         genre: "Командный шутер",
         ruLang: "Интерфейс",
+        ruScore: 1,
         appId: 2073850,
         parentId: 2073850,
         publisher: "Embark Studios",
@@ -915,8 +1024,10 @@
         title: "World of Tanks Blitz",
         type: "f2p",
         size: "~5 ГБ",
+        sizeGb: 5,
         genre: "Танковый онлайн-экшен",
         ruLang: "Полная (озвучка + текст)",
+        ruScore: 2,
         appId: 444200,
         parentId: 444200,
         publisher: "Wargaming Group Limited",
@@ -926,8 +1037,10 @@
         title: "Skate.",
         type: "f2p",
         size: "~25 ГБ",
+        sizeGb: 25,
         genre: "Симулятор скейтбординга",
         ruLang: "Интерфейс",
+        ruScore: 1,
         appId: 3354750,
         parentId: 3354750,
         publisher: "Electronic Arts",
@@ -998,16 +1111,45 @@
       }).join("");
     }
 
+    function calculateCompareScores(selectedGames) {
+      const minSize = Math.min(...selectedGames.map(g => g.sizeGb));
+      return selectedGames.map(g => {
+        let points = 0;
+        if (g.sizeGb === minSize) points += 1;
+        if (g.type === "f2p") points += 1;
+        points += g.ruScore;
+        return points;
+      });
+    }
+
     function openCompareModal() {
       if (compareList.length < 2) return;
       const selectedGames = compareList.map(id => games.find(g => g.appId === id)).filter(Boolean);
+      const scores = calculateCompareScores(selectedGames);
+      const maxScore = Math.max(...scores);
+      const winners = selectedGames.filter((_, idx) => scores[idx] === maxScore);
+
+      const scoreboardWrap = document.getElementById("scoreboard-container");
+      const scoreString = scores.join(" : ");
+      const namesLine = selectedGames.map((g, i) => `${g.title} (${scores[i]})`).join("  vs  ");
+      let verdictText = "";
+      if (winners.length === 1) {
+        verdictText = `🏆 Победитель сравнения: ${winners[0].title}!`;
+      } else {
+        verdictText = `🤝 Ничья между: ${winners.map(w => w.title).join(" и ")}!`;
+      }
+      scoreboardWrap.innerHTML = `<div class="scoreboard-banner"> <div class="scoreboard-title">${verdictText}</div> <div class="scoreboard-score">Счёт: ${scoreString}</div> <div class="scoreboard-sub">${namesLine} (очки за вес на диске, полную версию F2P и русскую озвучку)</div> </div>`;
+
       const wrap = document.getElementById("compare-table-wrap");
-      const headerCols = selectedGames.map(g => {
+      const headerCols = selectedGames.map((g, idx) => {
         const img = `https://steamstatic.com${g.parentId}/header.jpg`;
+        const isWinner = scores[idx] === maxScore;
         return `
-          <td>
+          <td class="${isWinner ? 'winner-col' : ''}">
+            ${isWinner ? '<span class="winner-crown">🏆 Лидер</span>' : ''}
             <img class="compare-game-img" src="${img}" alt="${g.title}">
             <div class="compare-game-name">${g.title}</div>
+            <span class="score-pill">${scores[idx]} очк.</span>
           </td>
         `;
       }).join("");
@@ -1015,7 +1157,7 @@
       const makeRow = (label, getter) => `
         <tr>
           <th>${label}</th>
-          ${selectedGames.map(g => `<td>${getter(g)}</td>`).join("")}
+          ${selectedGames.map((g, idx) => `<td class="${scores[idx] === maxScore ? 'winner-col' : ''}">${getter(g)}</td>`).join("")}
         </tr>
       `;
 
